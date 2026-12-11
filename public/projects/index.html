@@ -2,12 +2,232 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Austin Kurpuis</title>
-  <link rel="canonical" href="https://austinkurpuis.com/#projects">
-  <meta http-equiv="refresh" content="0; url=/#projects">
-  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects · Austin Kurpuis</title>
+  <meta name="description" content="Open-source projects by Austin Kurpuis: Kubernetes tooling, a homelab platform, AI agents, and a few games and gadgets.">
+  <meta name="author" content="Austin Kurpuis">
+  <link rel="canonical" href="https://austinkurpuis.com/projects/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Projects · Austin Kurpuis">
+  <meta property="og:url" content="https://austinkurpuis.com/projects/">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/site.css">
 </head>
-<body style="background:#0a0a0b;color:#ecebe7;font-family:system-ui,sans-serif">
-  <p><a href="/#projects" style="color:inherit">This page moved to austinkurpuis.com/#projects</a></p>
+<body>
+  <a class="skip" href="#main">Skip to projects</a>
+
+  <header class="bar">
+    <a class="bar__name" href="/" aria-label="Austin Kurpuis, home">AK</a>
+    <nav class="bar__nav" aria-label="Primary">
+      <a href="/projects/" aria-current="page">Projects</a>
+      <a href="/#talks">Talks</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <header class="page-head">
+      <h1>Projects</h1>
+      <p>Kubernetes tooling for Macs and the house, a platform for small clusters, one for AI agents, and a few things built for fun.</p>
+    </header>
+
+    <section class="section" aria-label="Notable projects">
+      <ol class="index">
+        <li class="feature">
+          <h3><a href="https://github.com/imaustink/ferry">ferry</a></h3>
+          <div class="feature__body">
+            <p class="feature__lede">Kubernetes on a Mac where the pod is the virtual machine.</p>
+            <p>Each pod boots as its own VM in about a third of a second, and the control plane runs as native macOS processes. There&#x27;s no Linux VM to size up front and nothing idling between sessions.</p>
+          </div>
+          <p class="feature__side">
+            <span class="feature__lang">Swift, Go</span>
+            <a href="https://github.com/imaustink/ferry">GitHub</a>
+          </p>
+        </li>
+        <li class="feature">
+          <h3><a href="https://github.com/imaustink/balsa">balsa</a></h3>
+          <div class="feature__body">
+            <p class="feature__lede">A lightweight homelab platform for k3s.</p>
+            <p>Turns a bare k3s cluster into a small self-hosted cloud: TLS, DNS, single sign-on, secrets, storage, Postgres, load balancing, monitoring and safe node reboots, all deployed from git by Argo CD. It picks the light option at every layer, like Pocket ID over Keycloak and bare metal over a hypervisor.</p>
+          </div>
+          <p class="feature__side">
+            <span class="feature__lang">TypeScript, Go</span>
+            <a href="https://github.com/imaustink/balsa">GitHub</a>
+          </p>
+        </li>
+        <li class="feature">
+          <h3><a href="https://github.com/imaustink/aktis">Aktis</a></h3>
+          <div class="feature__body">
+            <p class="feature__lede">AI agents that act as the person who asked.</p>
+            <p>An open-source platform for running agents in a company, as a Kubernetes controller. Each user links their own GitHub, Atlassian, Google Drive or Slack account, so an agent only sees what that person can, and every tool call passes authorization checks and approval policies first.</p>
+          </div>
+          <p class="feature__side">
+            <span class="feature__lang">Go, TypeScript</span>
+            <a href="https://github.com/imaustink/aktis">GitHub</a>
+          </p>
+        </li>
+        <li class="feature">
+          <h3><a href="https://github.com/imaustink/skiff">skiff</a></h3>
+          <div class="feature__body">
+            <p class="feature__lede">Manage Macs from a Kubernetes cluster.</p>
+            <p>Resources like HomebrewCask, MacDefaults and MacFirewall go into a namespace through Argo CD or kubectl. A small daemon on each Mac applies the ones that select it and reports back per Mac. A Mac that was asleep catches up when it wakes.</p>
+          </div>
+          <p class="feature__side">
+            <span class="feature__lang">Go</span>
+            <a href="https://github.com/imaustink/skiff">GitHub</a>
+          </p>
+        </li>
+        <li class="feature">
+          <h3><a href="https://github.com/imaustink/glyph">Glyph</a></h3>
+          <div class="feature__body">
+            <p class="feature__lede">Notes and tasks in the same place.</p>
+            <p>A markdown editor where bullets under a TODO heading become kanban tasks, synced both ways. Realtime collaboration with live cursors, full-text search, and an MCP server so AI agents can read and write notes too.</p>
+          </div>
+          <p class="feature__side">
+            <span class="feature__lang">Go, TypeScript, Svelte</span>
+            <a href="https://github.com/imaustink/glyph">GitHub</a>
+          </p>
+        </li>
+        <li class="feature">
+          <h3><a href="https://github.com/imaustink/unifi-operator">unifi-operator</a></h3>
+          <div class="feature__body">
+            <p class="feature__lede">A UniFi network, declared as Kubernetes resources.</p>
+            <p>A standalone operator for networks, Wi-Fi, port forwards, NAT rules and firewall zones, talking straight to the UniFi Network API. No Crossplane, no Terraform.</p>
+          </div>
+          <p class="feature__side">
+            <span class="feature__lang">Go</span>
+            <a href="https://github.com/imaustink/unifi-operator">GitHub</a>
+          </p>
+        </li>
+        <li class="feature">
+          <h3><a href="https://github.com/imaustink/home-assistant-operator">home-assistant-operator</a></h3>
+          <div class="feature__body">
+            <p class="feature__lede">Home Assistant, run and configured from Kubernetes.</p>
+            <p>Runs the instance and manages what&#x27;s in it as resources: areas, helpers, automations, dashboards, integrations, devices and entities. It creates them, puts them back when they drift, and removes them when the resource is deleted.</p>
+          </div>
+          <p class="feature__side">
+            <span class="feature__lang">Go</span>
+            <a href="https://github.com/imaustink/home-assistant-operator">GitHub</a>
+          </p>
+        </li>
+        <li class="feature">
+          <h3><a href="https://replimat.kurpuis.com/">Replimat</a></h3>
+          <div class="feature__body">
+            <p class="feature__lede">Parametric 3D-printable parts in the browser.</p>
+            <p>Threaded fasteners, gears, project boxes and a plugin system for everything else, exported as STL. The whole app is one self-contained HTML file that makes no network requests.</p>
+          </div>
+          <p class="feature__side">
+            <span class="feature__lang">JavaScript</span>
+            <a href="https://replimat.kurpuis.com/">Open</a>
+            <a href="https://github.com/imaustink/replimat">GitHub</a>
+          </p>
+        </li>
+        <li class="feature">
+          <h3><a href="https://lander.kurpuis.com/">Lander</a></h3>
+          <div class="feature__body">
+            <p class="feature__lede">A programming game about landing rockets.</p>
+            <p>Write the flight software for a 2D rocket booster and try to set it down. Play in the browser, or install it from npm.</p>
+          </div>
+          <p class="feature__side">
+            <span class="feature__lang">TypeScript</span>
+            <a href="https://lander.kurpuis.com/">Play</a>
+            <a href="https://github.com/imaustink/lander">GitHub</a>
+          </p>
+        </li>
+        <li class="feature">
+          <h3><a href="https://github.com/imaustink/hom3">hom3</a></h3>
+          <div class="feature__body">
+            <p class="feature__lede">A terminal UI for Home Assistant, modeled on k9s.</p>
+            <p>Jump between lights, sensors and climate, filter by area, and toggle or adjust things from the keyboard while state streams in.</p>
+          </div>
+          <p class="feature__side">
+            <span class="feature__lang">Go</span>
+            <a href="https://www.npmjs.com/package/@k5s/hom3">npm</a>
+            <a href="https://github.com/imaustink/hom3">GitHub</a>
+          </p>
+        </li>
+        <li class="feature">
+          <h3><a href="https://github.com/imaustink/airvinyl">Airvinyl</a></h3>
+          <div class="feature__body">
+            <p class="feature__lede">A turntable on AirPlay 2 speakers.</p>
+            <p>Turns a Raspberry Pi into a Bluetooth receiver that plays the record on AirPlay 2 speakers, in sync across rooms, and starts when the needle drops.</p>
+          </div>
+          <p class="feature__side">
+            <span class="feature__lang">Rust</span>
+            <a href="https://github.com/imaustink/airvinyl">GitHub</a>
+          </p>
+        </li>
+        <li class="feature">
+          <h3><a href="https://github.com/imaustink/llama-wrench">Llama Wrench</a></h3>
+          <div class="feature__body">
+            <p class="feature__lede">A benchmark for LLM tool calling.</p>
+            <p>Tests how well models call tools at three levels of difficulty, with pluggable providers and an LLM judge for the harder cases.</p>
+          </div>
+          <p class="feature__side">
+            <span class="feature__lang">TypeScript</span>
+            <a href="https://github.com/imaustink/llama-wrench">GitHub</a>
+          </p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="section" aria-labelledby="small-title">
+      <div class="section__head">
+        <h2 id="small-title">Smaller things</h2>
+        <p class="section__note">Libraries and one-off tools. <a href="https://github.com/imaustink?tab=repositories">The rest is on GitHub.</a></p>
+      </div>
+      <ol class="index">
+        <li class="row">
+          <h3 class="row__title"><a href="https://github.com/imaustink/gpt-repl">gpt-repl</a></h3>
+          <p class="row__desc">Ask GPT for code and have it written straight into a live Node.js REPL.</p>
+          <p class="row__links"><a href="https://github.com/imaustink/gpt-repl">GitHub</a><a href="https://www.npmjs.com/package/gpt-repl">npm</a></p>
+        </li>
+        <li class="row">
+          <h3 class="row__title"><a href="https://github.com/imaustink/hookshare">HookShare</a></h3>
+          <p class="row__desc">Share one webhook endpoint between several developers' local environments.</p>
+          <p class="row__links"><a href="https://github.com/imaustink/hookshare">GitHub</a><a href="https://www.npmjs.com/package/hookshare">npm</a></p>
+        </li>
+        <li class="row">
+          <h3 class="row__title"><a href="https://github.com/imaustink/envmagic">Env Magic</a></h3>
+          <p class="row__desc">A small library for managing environment variables in Node.js applications.</p>
+          <p class="row__links"><a href="https://github.com/imaustink/envmagic">GitHub</a><a href="https://www.npmjs.com/package/envmagic">npm</a></p>
+        </li>
+        <li class="row">
+          <h3 class="row__title"><a href="https://github.com/imaustink/food-science-api">Food Science API</a></h3>
+          <p class="row__desc">A serverless recipe CMS that keeps every recipe as a Markdown file in Git.</p>
+          <p class="row__links"><a href="https://github.com/imaustink/food-science-api">GitHub</a></p>
+        </li>
+        <li class="row">
+          <h3 class="row__title"><a href="https://github.com/imaustink/noe">Notify on Exit</a></h3>
+          <p class="row__desc">Wrap a long-running command and get a text message when it exits.</p>
+          <p class="row__links"><a href="https://github.com/imaustink/noe">GitHub</a><a href="https://www.npmjs.com/package/noe">npm</a></p>
+        </li>
+        <li class="row">
+          <h3 class="row__title"><a href="https://github.com/imaustink/crumbl-cookie-notifier">Crumbl Cookie Notifier</a></h3>
+          <p class="row__desc">A serverless app that sends a text message when Crumbl releases new flavors.</p>
+          <p class="row__links"><a href="https://github.com/imaustink/crumbl-cookie-notifier">GitHub</a></p>
+        </li>
+        <li class="row">
+          <h3 class="row__title"><a href="https://github.com/imaustink/koa-if-else">Koa If/Else</a></h3>
+          <p class="row__desc">Koa middleware that adds if/else logic to a middleware stack.</p>
+          <p class="row__links"><a href="https://github.com/imaustink/koa-if-else">GitHub</a><a href="https://www.npmjs.com/package/koa-if-else">npm</a></p>
+        </li>
+        <li class="row">
+          <h3 class="row__title"><a href="https://github.com/imaustink/gulp-inline-images">Gulp Inline Images</a></h3>
+          <p class="row__desc">A gulp plugin that inlines image contents into pages to speed up loading.</p>
+          <p class="row__links"><a href="https://github.com/imaustink/gulp-inline-images">GitHub</a><a href="https://www.npmjs.com/package/gulp-inline-images">npm</a></p>
+        </li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="foot foot--spaced">
+    <p>&copy; 2026 Austin Kurpuis</p>
+    <p><a href="https://github.com/imaustink/austinkurpuis.com">Source</a></p>
+  </footer>
 </body>
 </html>

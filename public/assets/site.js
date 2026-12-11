@@ -5,15 +5,14 @@ const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
 
 // ---- Dot field ----------------------------------------------------------
 // A still grid of dots. Under the pointer they bend away like a lens and
-// brighten; the few closest take the accent. Nothing moves on its own.
+// brighten. Nothing moves on its own.
 
 function dotField(canvas) {
   const ctx = canvas.getContext("2d");
   const GAP = 22;          // px between dots
   const RADIUS = 190;      // px of the lens
   const PUSH = 16;         // px the centre dots are pushed out
-  const FG = [236, 235, 231];
-  const ACCENT = [255, 91, 31];
+  const FG = [242, 242, 240];
 
   let w = 0, h = 0, dpr = 1, dots = [];
   const target = { x: -1e4, y: -1e4 };
@@ -43,7 +42,7 @@ function dotField(canvas) {
     for (let i = 0; i < dots.length; i += 3) {
       let x = dots[i], y = dots[i + 1];
       const fade = dots[i + 2];
-      let alpha = 0.2 * fade, size = 1.25, color = FG;
+      let alpha = 0.2 * fade, size = 1.25;
       const dx = x - lens.x, dy = y - lens.y, d2 = dx * dx + dy * dy;
       if (lens.s > 0 && d2 < R2) {
         const d = Math.sqrt(d2) || 1;
@@ -52,9 +51,8 @@ function dotField(canvas) {
         y += (dy / d) * PUSH * f;
         alpha += f * 0.8;
         size += f * 1.1;
-        if (f > 0.55) color = ACCENT;
       }
-      ctx.fillStyle = `rgba(${color[0]},${color[1]},${color[2]},${Math.min(alpha, 1)})`;
+      ctx.fillStyle = `rgba(${FG[0]},${FG[1]},${FG[2]},${Math.min(alpha, 1)})`;
       ctx.fillRect(x - size / 2, y - size / 2, size, size);
     }
   }

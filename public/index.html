@@ -15,7 +15,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300..700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/site.css">
   <script src="/assets/site.js" defer></script>
 </head>
@@ -25,7 +25,7 @@
   <header class="bar">
     <a class="bar__name" href="/" aria-label="Austin Kurpuis, home">AK</a>
     <nav class="bar__nav" aria-label="Primary">
-      <a href="#projects">Projects</a>
+      <a href="/projects/">Projects</a>
       <a href="#talks">Talks</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -39,7 +39,7 @@
         <span>Kurpuis</span>
       </h1>
       <div class="hero__about">
-        <p>Software engineer and consultant at <a href="https://www.bitovi.com/">Bitovi</a>. I build developer tools, backends and infrastructure, mostly in JavaScript, and run Kubernetes at home for fun.</p>
+        <p>Software engineer and consultant at <a href="https://www.bitovi.com/">Bitovi</a>. I build developer tools, backends and infrastructure, and run Kubernetes at home for fun.</p>
         <p class="hero__elsewhere">
           <a href="https://github.com/imaustink">GitHub</a>
           <a href="https://twitter.com/imaustink">Twitter</a>
@@ -53,71 +53,32 @@
     <section class="section" id="projects" aria-labelledby="projects-title">
       <div class="section__head">
         <h2 id="projects-title">Projects</h2>
-        <p class="section__note">Things I've built and still like. <a href="https://github.com/imaustink?tab=repositories">Everything else is on GitHub.</a></p>
+        <p class="section__note">What I'm building now.</p>
       </div>
 
       <ol class="index">
         <li class="row">
-          <h3 class="row__title"><a href="https://github.com/imaustink/hom3">hom3</a></h3>
-          <p class="row__desc">A terminal UI for Home Assistant, modeled on k9s. Jump between lights, sensors and climate, filter by area, and toggle things from the keyboard as state streams in.</p>
-          <p class="row__links"><a href="https://github.com/imaustink/hom3">GitHub</a><a href="https://www.npmjs.com/package/@k5s/hom3">npm</a></p>
+          <h3 class="row__title"><a href="https://github.com/imaustink/ferry">ferry</a></h3>
+          <p class="row__desc">Kubernetes on a Mac where every pod is its own virtual machine, started in a third of a second, with no Linux VM to size or keep running.</p>
         </li>
         <li class="row">
-          <h3 class="row__title"><a href="https://github.com/imaustink/llama-wrench">Llama Wrench</a></h3>
-          <p class="row__desc">A benchmark for how well language models call tools, at three levels of difficulty, against any provider.</p>
-          <p class="row__links"><a href="https://github.com/imaustink/llama-wrench">GitHub</a></p>
+          <h3 class="row__title"><a href="https://github.com/imaustink/balsa">balsa</a></h3>
+          <p class="row__desc">A lightweight homelab platform for k3s: TLS, DNS, single sign-on, secrets, Postgres and monitoring, kept in sync from git. Runs on a shelf of Raspberry Pis.</p>
+        </li>
+        <li class="row">
+          <h3 class="row__title"><a href="https://github.com/imaustink/aktis">Aktis</a></h3>
+          <p class="row__desc">An open-source platform for AI agents that act with the access of the person who asked, managed as Kubernetes resources.</p>
+        </li>
+        <li class="row">
+          <h3 class="row__title"><a href="https://github.com/imaustink/glyph">Glyph</a></h3>
+          <p class="row__desc">Notes and tasks in one place: bullets under a TODO heading become kanban tasks, synced both ways.</p>
         </li>
         <li class="row">
           <h3 class="row__title"><a href="https://lander.kurpuis.com/">Lander</a></h3>
           <p class="row__desc">A programming game: write the flight software that lands a simulated rocket booster.</p>
-          <p class="row__links"><a href="https://lander.kurpuis.com/">Play</a><a href="https://github.com/imaustink/lander">GitHub</a></p>
-        </li>
-        <li class="row">
-          <h3 class="row__title"><a href="https://github.com/imaustink/airvinyl">Airvinyl</a></h3>
-          <p class="row__desc">Turns a Raspberry Pi into a Bluetooth receiver for a turntable and plays the record on AirPlay 2 speakers, in sync across rooms. Written in Rust.</p>
-          <p class="row__links"><a href="https://github.com/imaustink/airvinyl">GitHub</a></p>
-        </li>
-        <li class="row">
-          <h3 class="row__title"><a href="https://github.com/imaustink/gpt-repl">gpt-repl</a></h3>
-          <p class="row__desc">Ask GPT for code and have it written straight into a live Node.js REPL.</p>
-          <p class="row__links"><a href="https://github.com/imaustink/gpt-repl">GitHub</a><a href="https://www.npmjs.com/package/gpt-repl">npm</a></p>
-        </li>
-        <li class="row">
-          <h3 class="row__title"><a href="https://github.com/imaustink/hookshare">HookShare</a></h3>
-          <p class="row__desc">Share one webhook endpoint between several developers' local environments.</p>
-          <p class="row__links"><a href="https://github.com/imaustink/hookshare">GitHub</a><a href="https://www.npmjs.com/package/hookshare">npm</a></p>
-        </li>
-        <li class="row">
-          <h3 class="row__title"><a href="https://github.com/imaustink/envmagic">Env Magic</a></h3>
-          <p class="row__desc">A small library for managing environment variables in Node.js applications.</p>
-          <p class="row__links"><a href="https://github.com/imaustink/envmagic">GitHub</a><a href="https://www.npmjs.com/package/envmagic">npm</a></p>
-        </li>
-        <li class="row">
-          <h3 class="row__title"><a href="https://github.com/imaustink/food-science-api">Food Science API</a></h3>
-          <p class="row__desc">A serverless recipe CMS that keeps every recipe as a Markdown file in Git.</p>
-          <p class="row__links"><a href="https://github.com/imaustink/food-science-api">GitHub</a></p>
-        </li>
-        <li class="row">
-          <h3 class="row__title"><a href="https://github.com/imaustink/noe">Notify on Exit</a></h3>
-          <p class="row__desc">Wrap a long-running command and get a text message when it exits.</p>
-          <p class="row__links"><a href="https://github.com/imaustink/noe">GitHub</a><a href="https://www.npmjs.com/package/noe">npm</a></p>
-        </li>
-        <li class="row">
-          <h3 class="row__title"><a href="https://github.com/imaustink/crumbl-cookie-notifier">Crumbl Cookie Notifier</a></h3>
-          <p class="row__desc">A serverless app that sends a text message when Crumbl releases new flavors.</p>
-          <p class="row__links"><a href="https://github.com/imaustink/crumbl-cookie-notifier">GitHub</a></p>
-        </li>
-        <li class="row">
-          <h3 class="row__title"><a href="https://github.com/imaustink/koa-if-else">Koa If/Else</a></h3>
-          <p class="row__desc">Koa middleware that adds if/else logic to a middleware stack.</p>
-          <p class="row__links"><a href="https://github.com/imaustink/koa-if-else">GitHub</a><a href="https://www.npmjs.com/package/koa-if-else">npm</a></p>
-        </li>
-        <li class="row">
-          <h3 class="row__title"><a href="https://github.com/imaustink/gulp-inline-images">Gulp Inline Images</a></h3>
-          <p class="row__desc">A gulp plugin that inlines image contents into pages to speed up loading.</p>
-          <p class="row__links"><a href="https://github.com/imaustink/gulp-inline-images">GitHub</a><a href="https://www.npmjs.com/package/gulp-inline-images">npm</a></p>
         </li>
       </ol>
+      <p class="more"><a href="/projects/">All projects, including the smaller ones</a></p>
     </section>
 
     <section class="section" id="talks" aria-labelledby="talks-title">

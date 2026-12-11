@@ -1,17 +1,15 @@
 /* austinkurpuis.com
-   One typeface (Archivo, using its width axis), one accent (international
-   orange), and hairlines instead of boxes. */
+   Sora, monochrome: white and greys on near-black, no accent color.
+   Hierarchy comes from size, weight and grey levels; hairlines, not boxes. */
 
 :root {
   --bg: #0a0a0b;
-  --fg: #ecebe7;
-  --dim: #8b8b87;
-  --faint: #55554f;
-  --line: rgba(236, 235, 231, 0.12);
-  --accent: #ff5b1f;
+  --fg: #f2f2f0;
+  --dim: #8e8e8a;
+  --faint: #54544f;
+  --line: rgba(242, 242, 240, 0.12);
 
   --pad: clamp(1.25rem, 4vw, 3.5rem);
-  --wide: 125;
   --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
 
   color-scheme: dark;
@@ -26,33 +24,37 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
 body {
   margin: 0;
   color: var(--fg);
   background: var(--bg);
-  font-family: "Archivo", system-ui, sans-serif;
-  font-size: clamp(1rem, 0.94rem + 0.25vw, 1.125rem);
-  line-height: 1.55;
-  font-variation-settings: "wdth" 100;
+  font-family: "Sora", system-ui, sans-serif;
+  font-size: clamp(0.98rem, 0.93rem + 0.22vw, 1.1rem);
+  font-weight: 300;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
-::selection { background: var(--accent); color: var(--bg); }
+::selection { background: var(--fg); color: var(--bg); }
 
-h1, h2, h3, p, ol { margin: 0; }
-ol { padding: 0; list-style: none; }
+h1, h2, h3, p, ol, ul { margin: 0; }
+ol, ul { padding: 0; list-style: none; }
 
 a {
   color: inherit;
   text-decoration: underline;
   text-decoration-thickness: 1px;
-  text-underline-offset: 0.22em;
+  text-underline-offset: 0.25em;
   text-decoration-color: var(--faint);
   transition: color 160ms var(--ease), text-decoration-color 160ms var(--ease);
 }
-a:hover { color: var(--accent); text-decoration-color: currentColor; }
-a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+a:hover { color: var(--fg); text-decoration-color: currentColor; }
+a:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; border-radius: 2px; }
 
 .skip {
   position: absolute;
@@ -64,10 +66,6 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
   color: var(--bg);
 }
 .skip:focus { top: 1rem; }
-
-@media (prefers-reduced-motion: no-preference) {
-  html { scroll-behavior: smooth; }
-}
 
 /* ---- Top bar ---------------------------------------------------------- */
 
@@ -83,14 +81,10 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 
 .bar a { text-decoration: none; }
 
-.bar__name {
-  font-weight: 800;
-  font-variation-settings: "wdth" var(--wide);
-  letter-spacing: 0.02em;
-}
+.bar__name { font-weight: 600; letter-spacing: -0.01em; }
 
 .bar__nav { display: flex; gap: clamp(1rem, 3vw, 2.25rem); color: var(--dim); }
-.bar__nav a:hover { color: var(--fg); }
+.bar__nav a[aria-current="page"] { color: var(--fg); }
 
 /* ---- Hero ------------------------------------------------------------- */
 
@@ -124,33 +118,42 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 .hero__name {
   display: flex;
   flex-direction: column;
-  font-size: clamp(3.6rem, 13.2vw, 15.5rem);
-  font-weight: 800;
-  font-variation-settings: "wdth" var(--wide);
-  line-height: 0.84;
-  letter-spacing: -0.035em;
+  font-size: clamp(3.4rem, 12.5vw, 14rem);
+  font-weight: 600;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
 }
-.hero__name span:last-child { padding-left: 0.42em; color: var(--accent); }
+.hero__name span:last-child { color: var(--dim); }
 
 .hero__about { color: var(--dim); max-width: 34ch; align-self: flex-end; }
 .hero__about > p:first-child { color: var(--fg); }
 
 .hero__elsewhere { display: flex; gap: 1.25rem; margin-top: 1.25rem; }
 
-/* entrance: the name sets in once, then nothing else moves on its own */
+/* entrance: the name sets in once, then nothing moves on its own */
 @media (prefers-reduced-motion: no-preference) {
-  .hero__name span {
-    animation: set-in 900ms var(--ease) both;
-  }
+  .hero__name span { animation: rise 900ms var(--ease) both; }
   .hero__name span:last-child { animation-delay: 90ms; }
   .hero__about { animation: fade 900ms 350ms var(--ease) both; }
 
-  @keyframes set-in {
-    from { opacity: 0; transform: translateY(0.18em); font-variation-settings: "wdth" 62; }
-    to { opacity: 1; transform: none; font-variation-settings: "wdth" var(--wide); }
-  }
+  @keyframes rise { from { opacity: 0; transform: translateY(0.2em); } }
   @keyframes fade { from { opacity: 0; } }
 }
+
+/* ---- Page header (inner pages) ---------------------------------------- */
+
+.page-head {
+  padding: clamp(8rem, 18vw, 13rem) var(--pad) 0;
+  display: grid;
+  gap: 1.5rem;
+}
+.page-head h1 {
+  font-size: clamp(3rem, 9vw, 8rem);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+}
+.page-head p { color: var(--dim); max-width: 46ch; }
 
 /* ---- Sections --------------------------------------------------------- */
 
@@ -168,11 +171,10 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 }
 
 .section h2 {
-  font-size: clamp(2.5rem, 7.5vw, 6.5rem);
-  font-weight: 750;
-  font-variation-settings: "wdth" var(--wide);
-  line-height: 0.92;
-  letter-spacing: -0.03em;
+  font-size: clamp(2.25rem, 6.5vw, 5.5rem);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
 }
 
 .section__note { color: var(--dim); max-width: 36ch; }
@@ -192,11 +194,10 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 }
 
 .row__title {
-  font-size: clamp(1.35rem, 2.6vw, 2.25rem);
-  font-weight: 600;
-  font-variation-settings: "wdth" 112;
-  line-height: 1.1;
-  letter-spacing: -0.015em;
+  font-size: clamp(1.3rem, 2.4vw, 2.1rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
 }
 
 /* the whole row is the title's link target */
@@ -211,7 +212,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
   justify-content: flex-end;
   gap: 1.1rem;
   color: var(--dim);
-  font-size: 0.9em;
+  font-size: 0.875em;
 }
 .row__links a { position: relative; z-index: 1; }
 
@@ -220,14 +221,53 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 /* The title nudges with padding, not a transform: a transform would make the
    link the containing block for its ::after and shrink the click target. */
 .row__title { transition: padding 300ms var(--ease); }
-.row__title a { transition: color 200ms var(--ease); }
 .row__desc { transition: color 200ms var(--ease), transform 300ms var(--ease); }
 
 @media (hover: hover) {
   .row:hover .row__title { padding-left: 0.5rem; }
-  .row:hover .row__title a { color: var(--accent); }
   .row:hover .row__desc { color: var(--fg); transform: translateX(0.5rem); }
 }
+
+/* ---- Featured projects (the projects page) ---------------------------- */
+
+.feature {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 6fr) minmax(8rem, 2fr);
+  gap: 0.75rem var(--pad);
+  align-items: baseline;
+  padding: clamp(1.75rem, 3.5vw, 2.75rem) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.feature h3 {
+  font-size: clamp(1.75rem, 3.6vw, 3.25rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+  transition: padding 300ms var(--ease);
+}
+.feature h3 a { text-decoration: none; }
+.feature h3 a::after { content: ""; position: absolute; inset: 0; }
+
+.feature__body { display: grid; gap: 0.75rem; color: var(--dim); max-width: 58ch; }
+.feature__lede { color: var(--fg); font-weight: 400; }
+
+.feature__side {
+  display: grid;
+  justify-items: end;
+  gap: 0.35rem;
+  color: var(--dim);
+  font-size: 0.875em;
+}
+.feature__side a { position: relative; z-index: 1; }
+.feature__lang { color: var(--faint); }
+
+@media (hover: hover) {
+  .feature:hover h3 { padding-left: 0.5rem; }
+}
+
+.more { padding-top: clamp(1.5rem, 3vw, 2.25rem); color: var(--dim); }
 
 /* ---- Contact ---------------------------------------------------------- */
 
@@ -235,10 +275,9 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 
 .contact__mail {
   margin-top: clamp(1.5rem, 3vw, 2.5rem);
-  font-size: clamp(1.6rem, 5.2vw, 4.75rem);
-  font-weight: 600;
-  font-variation-settings: "wdth" 112;
-  letter-spacing: -0.025em;
+  font-size: clamp(1.5rem, 4.8vw, 4.5rem);
+  font-weight: 500;
+  letter-spacing: -0.045em;
   line-height: 1.05;
   overflow-wrap: anywhere;
 }
@@ -257,14 +296,17 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
   color: var(--faint);
   font-size: 0.875rem;
 }
+.foot--spaced { margin-top: clamp(5rem, 10vw, 8rem); }
 
 /* ---- Small screens ---------------------------------------------------- */
 
 @media (max-width: 52rem) {
   .hero__inner { flex-direction: column; }
-  .hero__name { font-size: 16vw; }
+  .hero__name { font-size: 17vw; }
   .hero__about { align-self: flex-start; }
-  .row { grid-template-columns: 1fr; }
+  .row,
+  .feature { grid-template-columns: 1fr; }
   .row__links,
   .row__meta { justify-content: flex-start; margin-top: 0.25rem; }
+  .feature__side { grid-auto-flow: column; justify-content: start; gap: 1.1rem; }
 }
