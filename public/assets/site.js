@@ -86,7 +86,7 @@ function dotField(canvas) {
 }
 
 // ---- Talk previews --------------------------------------------------------
-// Rows with data-preview show their thumbnail beside the pointer.
+// Rows with data-preview show their thumbnail above the pointer.
 
 function previews(img) {
   const rows = document.querySelectorAll(".row[data-preview]");
@@ -101,7 +101,8 @@ function previews(img) {
     const k = reduceMotion ? 1 : 0.2;
     cur.x += (pos.x - cur.x) * k;
     cur.y += (pos.y - cur.y) * k;
-    img.style.transform = `translate3d(${cur.x + 24}px, ${cur.y - img.offsetHeight / 2}px, 0)`;
+    // above and right of the pointer, so the row being read stays uncovered
+    img.style.transform = `translate3d(${cur.x + 20}px, ${cur.y - img.offsetHeight - 28}px, 0)`;
     const settled = Math.abs(pos.x - cur.x) < 0.3 && Math.abs(pos.y - cur.y) < 0.3;
     frame = shown && !settled ? requestAnimationFrame(place) : 0;
   }

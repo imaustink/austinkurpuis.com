@@ -266,9 +266,9 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
   top: 0;
   z-index: 4;
   width: clamp(14rem, 22vw, 20rem);
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;   /* crops the letterbox bars off YouTube's 4:3 thumbnails */
   object-fit: cover;
-  object-position: top;
+  object-position: center;
   pointer-events: none;
   opacity: 0;
   transform: translate3d(-100vw, 0, 0);
