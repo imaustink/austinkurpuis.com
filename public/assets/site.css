@@ -359,7 +359,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 
 .contact__mail {
   margin-top: clamp(1.5rem, 3vw, 2.5rem);
-  font-size: clamp(1.15rem, 4.4vw, 4.5rem);
+  font-size: clamp(1.75rem, 7vw, 7.5rem);
   font-weight: 300;
   letter-spacing: -0.045em;
   line-height: 1.05;
@@ -368,7 +368,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 .contact__mail a { text-decoration-thickness: 2px; text-underline-offset: 0.16em; }
 .contact__mail a:hover { color: var(--accent); }
 
-.contact__more { margin-top: 1.5rem; color: var(--dim); max-width: 56ch; }
+.contact__more { margin-top: clamp(1.5rem, 3vw, 2.5rem); color: var(--dim); max-width: 56ch; }
 
 /* ---- Reveal (site.js adds .reveal, then .in once seen) --------------- */
 
