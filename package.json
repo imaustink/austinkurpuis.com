@@ -1,7 +1,7 @@
 {
   "name": "www.austinkurpuis.com",
   "version": "1.0.0",
-  "homepage": "https://www.austinkurpuis.com/",
+  "homepage": "https://austinkurpuis.com/",
   "author": "Austin Kurpuis",
   "license": "MIT",
   "repository": {
@@ -9,10 +9,7 @@
     "url": "https://github.com/imaustink/austinkurpuis.com"
   },
   "scripts": {
-    "start": "serve public/",
-    "publish-site": "aws s3 cp ./public s3://www.austinkurpuis.com --recursive --cache-control max-age=90",
-    "invalidate-cache": "aws cloudfront create-invalidation --distribution-id E3SXWD6NVA8W3I --paths \"/*\"",
-    "deploy": "npm run publish-site && npm run invalidate-cache"
+    "start": "serve public/"
   },
   "dependencies": {
     "serve": "^14.2.0"

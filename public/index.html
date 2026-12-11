@@ -1,50 +1,176 @@
 <!doctype html>
-<html lang="en" class="h-100" data-bs-theme="dark">
-
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Austin Kurpuis, Software Engineer, IT Generalist">
+  <title>Austin Kurpuis</title>
+  <meta name="description" content="Austin Kurpuis is a software engineer and consultant at Bitovi. Projects, talks and articles.">
   <meta name="author" content="Austin Kurpuis">
-  <title>Austin Kurpuis: Software Engineer</title>
-  <link href="/assets/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="/assets/css/cover.css" rel="stylesheet">
-  <script type="text/javascript" src="/vendor/particles.js"></script>
+  <link rel="canonical" href="https://austinkurpuis.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Austin Kurpuis">
+  <meta property="og:description" content="Software engineer and consultant at Bitovi. Projects, talks and articles.">
+  <meta property="og:url" content="https://austinkurpuis.com/">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/site.js" defer></script>
 </head>
+<body>
+  <a class="skip" href="#projects">Skip to projects</a>
 
-<body class="d-flex h-100 text-center text-bg-dark">
-  <div id="particles"></div>
-  <div class="cover-container d-flex w-100 h-100 p-3 mx-auto flex-column">
-    <header class="mb-auto">
-      <div>
-        <h3 class="float-md-start mb-0">Austin Kurpuis</h3>
-        <nav class="nav nav-masthead justify-content-center float-md-end">
-          <a class="nav-link fw-bold py-1 px-0 active" aria-current="page" href="#">Home</a>
-          <a class="nav-link fw-bold py-1 px-0" href="/projects">Projects</a>
-          <a class="nav-link fw-bold py-1 px-0" href="/speaking">Speaking</a>
-          <a class="nav-link fw-bold py-1 px-0" href="https://recipes.kurpuis.com" target="_blank">Recipes</a>
-          <a class="nav-link fw-bold py-1 px-0" href="https://lander.kurpuis.com/" target="_blank">&#x1F680; Lander</a>
-        </nav>
+  <header class="bar">
+    <a class="bar__name" href="/" aria-label="Austin Kurpuis, home">AK</a>
+    <nav class="bar__nav" aria-label="Primary">
+      <a href="#projects">Projects</a>
+      <a href="#talks">Talks</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero" aria-label="Introduction">
+    <canvas class="hero__field" aria-hidden="true"></canvas>
+    <div class="hero__inner">
+      <h1 class="hero__name">
+        <span>Austin</span>
+        <span>Kurpuis</span>
+      </h1>
+      <div class="hero__about">
+        <p>Software engineer and consultant at <a href="https://www.bitovi.com/">Bitovi</a>. I build developer tools, backends and infrastructure, mostly in JavaScript, and run Kubernetes at home for fun.</p>
+        <p class="hero__elsewhere">
+          <a href="https://github.com/imaustink">GitHub</a>
+          <a href="https://twitter.com/imaustink">Twitter</a>
+          <a href="mailto:austin@austinkurpuis.com">Email</a>
+        </p>
       </div>
-    </header>
+    </div>
+  </section>
 
-    <main class="px-3">
-      <h1>Software Engineer and IT Generalist</h1>
-      <p class="lead">I'm a full-stack software engineering consultant and JavaScript expert at <a class="text-white"
-          href="https://www.bitovi.com/">Bitovi</a> with over 11 years of experience across various industries. I excel
-        at creative problem-solving, using my expertise to find innovative solutions to complex challenges.</p>
-    </main>
+  <main>
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="section__head">
+        <h2 id="projects-title">Projects</h2>
+        <p class="section__note">Things I've built and still like. <a href="https://github.com/imaustink?tab=repositories">Everything else is on GitHub.</a></p>
+      </div>
 
-    <footer class="mt-auto text-white-50">
-      <p class="mb-1"><a class="text-white" href="https://twitter.com/imaustink" target="_blank">@imaustink</a> | <a
-          class="text-white" href="mailto:austin@austinkurpuis.com" target="_blank">austin@austinkurpuis.com</a> | <a
-          class="text-white" href="mailto:austin@bitovi.com" target="_blank">austin@bitovi.com</a></p>
-      <p class="mb-1"><a class="text-white" href="https://github.com/imaustink/austinkurpuis.com" target="_blank">View
-          Source</a></p>
-      <p class="mb-0">Copyright &copy; Austin Kurpuis 2023</p>
-    </footer>
-  </div>
-  <script type="text/javascript" src="/assets/js/particles.js"></script>
+      <ol class="index">
+        <li class="row">
+          <h3 class="row__title"><a href="https://github.com/imaustink/hom3">hom3</a></h3>
+          <p class="row__desc">A terminal UI for Home Assistant, modeled on k9s. Jump between lights, sensors and climate, filter by area, and toggle things from the keyboard as state streams in.</p>
+          <p class="row__links"><a href="https://github.com/imaustink/hom3">GitHub</a><a href="https://www.npmjs.com/package/@k5s/hom3">npm</a></p>
+        </li>
+        <li class="row">
+          <h3 class="row__title"><a href="https://github.com/imaustink/llama-wrench">Llama Wrench</a></h3>
+          <p class="row__desc">A benchmark for how well language models call tools, at three levels of difficulty, against any provider.</p>
+          <p class="row__links"><a href="https://github.com/imaustink/llama-wrench">GitHub</a></p>
+        </li>
+        <li class="row">
+          <h3 class="row__title"><a href="https://lander.kurpuis.com/">Lander</a></h3>
+          <p class="row__desc">A programming game: write the flight software that lands a simulated rocket booster.</p>
+          <p class="row__links"><a href="https://lander.kurpuis.com/">Play</a><a href="https://github.com/imaustink/lander">GitHub</a></p>
+        </li>
+        <li class="row">
+          <h3 class="row__title"><a href="https://github.com/imaustink/airvinyl">Airvinyl</a></h3>
+          <p class="row__desc">Turns a Raspberry Pi into a Bluetooth receiver for a turntable and plays the record on AirPlay 2 speakers, in sync across rooms. Written in Rust.</p>
+          <p class="row__links"><a href="https://github.com/imaustink/airvinyl">GitHub</a></p>
+        </li>
+        <li class="row">
+          <h3 class="row__title"><a href="https://github.com/imaustink/gpt-repl">gpt-repl</a></h3>
+          <p class="row__desc">Ask GPT for code and have it written straight into a live Node.js REPL.</p>
+          <p class="row__links"><a href="https://github.com/imaustink/gpt-repl">GitHub</a><a href="https://www.npmjs.com/package/gpt-repl">npm</a></p>
+        </li>
+        <li class="row">
+          <h3 class="row__title"><a href="https://github.com/imaustink/hookshare">HookShare</a></h3>
+          <p class="row__desc">Share one webhook endpoint between several developers' local environments.</p>
+          <p class="row__links"><a href="https://github.com/imaustink/hookshare">GitHub</a><a href="https://www.npmjs.com/package/hookshare">npm</a></p>
+        </li>
+        <li class="row">
+          <h3 class="row__title"><a href="https://github.com/imaustink/envmagic">Env Magic</a></h3>
+          <p class="row__desc">A small library for managing environment variables in Node.js applications.</p>
+          <p class="row__links"><a href="https://github.com/imaustink/envmagic">GitHub</a><a href="https://www.npmjs.com/package/envmagic">npm</a></p>
+        </li>
+        <li class="row">
+          <h3 class="row__title"><a href="https://github.com/imaustink/food-science-api">Food Science API</a></h3>
+          <p class="row__desc">A serverless recipe CMS that keeps every recipe as a Markdown file in Git.</p>
+          <p class="row__links"><a href="https://github.com/imaustink/food-science-api">GitHub</a></p>
+        </li>
+        <li class="row">
+          <h3 class="row__title"><a href="https://github.com/imaustink/noe">Notify on Exit</a></h3>
+          <p class="row__desc">Wrap a long-running command and get a text message when it exits.</p>
+          <p class="row__links"><a href="https://github.com/imaustink/noe">GitHub</a><a href="https://www.npmjs.com/package/noe">npm</a></p>
+        </li>
+        <li class="row">
+          <h3 class="row__title"><a href="https://github.com/imaustink/crumbl-cookie-notifier">Crumbl Cookie Notifier</a></h3>
+          <p class="row__desc">A serverless app that sends a text message when Crumbl releases new flavors.</p>
+          <p class="row__links"><a href="https://github.com/imaustink/crumbl-cookie-notifier">GitHub</a></p>
+        </li>
+        <li class="row">
+          <h3 class="row__title"><a href="https://github.com/imaustink/koa-if-else">Koa If/Else</a></h3>
+          <p class="row__desc">Koa middleware that adds if/else logic to a middleware stack.</p>
+          <p class="row__links"><a href="https://github.com/imaustink/koa-if-else">GitHub</a><a href="https://www.npmjs.com/package/koa-if-else">npm</a></p>
+        </li>
+        <li class="row">
+          <h3 class="row__title"><a href="https://github.com/imaustink/gulp-inline-images">Gulp Inline Images</a></h3>
+          <p class="row__desc">A gulp plugin that inlines image contents into pages to speed up loading.</p>
+          <p class="row__links"><a href="https://github.com/imaustink/gulp-inline-images">GitHub</a><a href="https://www.npmjs.com/package/gulp-inline-images">npm</a></p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="section" id="talks" aria-labelledby="talks-title">
+      <div class="section__head">
+        <h2 id="talks-title">Talks and writing</h2>
+      </div>
+
+      <ol class="index index--talks">
+        <li class="row" data-preview="https://img.youtube.com/vi/F01dQAVlkdI/hqdefault.jpg">
+          <h3 class="row__title"><a href="https://www.youtube.com/watch?v=F01dQAVlkdI">Auto Scaling Temporal Workers</a></h3>
+          <p class="row__desc">Using Temporal Cloud metrics to scale worker pools on Kubernetes and elsewhere. Temporal Replay 2024.</p>
+          <p class="row__meta"><span>Talk</span><span>16:16</span></p>
+        </li>
+        <li class="row">
+          <h3 class="row__title"><a href="https://www.bitovi.com/blog/use-localstack-to-build-development-environment-for-serverless-app">Using Serverless with LocalStack</a></h3>
+          <p class="row__desc">A local development environment for a Serverless Framework app, with AWS emulated by LocalStack.</p>
+          <p class="row__meta"><span>Article</span><span>5 min</span></p>
+        </li>
+        <li class="row">
+          <h3 class="row__title"><a href="https://www.bitovi.com/blog/backend-basics-anatomy-of-a-node-api">Anatomy of a Node API</a></h3>
+          <p class="row__desc">The parts of a Node.js API, what each one does, and a small example that ties them together.</p>
+          <p class="row__meta"><span>Article</span><span>15 min</span></p>
+        </li>
+        <li class="row" data-preview="https://img.youtube.com/vi/eLhpwKtbMuY/hqdefault.jpg">
+          <h3 class="row__title"><a href="https://www.youtube.com/watch?v=eLhpwKtbMuY">Signaling in WebRTC</a></h3>
+          <p class="row__desc">How WebRTC peers find each other: the usual signaling setup, and a few unusual ones.</p>
+          <p class="row__meta"><span>Talk</span><span>6:47</span></p>
+        </li>
+        <li class="row" data-preview="https://img.youtube.com/vi/NdEEp_WvnvU/hqdefault.jpg">
+          <h3 class="row__title"><a href="https://www.youtube.com/watch?v=NdEEp_WvnvU">Introduction to WebRTC</a></h3>
+          <p class="row__desc">The basics of WebRTC, where it shows up today, and how to add real-time audio and video to a web app.</p>
+          <p class="row__meta"><span>Talk</span><span>17:31</span></p>
+        </li>
+        <li class="row" data-preview="/assets/images/preview-component-demo.png">
+          <h3 class="row__title"><a href="https://medium.com/the-js-guys/making-a-user-media-preview-component-8571d02b69e3">A Webcam Preview Component in CanJS</a></h3>
+          <p class="row__desc">The MediaDevices API, and a camera preview component built on it with CanJS and DoneJS.</p>
+          <p class="row__meta"><span>Article</span><span>5 min</span></p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="section section--contact" id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Say hello</h2>
+      <p class="contact__mail"><a href="mailto:austin@austinkurpuis.com">austin@austinkurpuis.com</a></p>
+      <p class="contact__more">For Bitovi work, <a href="mailto:austin@bitovi.com">austin@bitovi.com</a>. Also elsewhere as <a href="https://github.com/imaustink">imaustink</a>. Recipes I cook live at <a href="https://recipes.kurpuis.com">recipes.kurpuis.com</a>.</p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>&copy; 2026 Austin Kurpuis</p>
+    <p><a href="https://github.com/imaustink/austinkurpuis.com">Source</a></p>
+  </footer>
+
+  <img class="preview" alt="" aria-hidden="true" decoding="async">
 </body>
-
 </html>

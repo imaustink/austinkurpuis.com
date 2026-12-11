@@ -1,0 +1,291 @@
+/* austinkurpuis.com
+   One typeface (Archivo, using its width axis), one accent (international
+   orange), and hairlines instead of boxes. */
+
+:root {
+  --bg: #0a0a0b;
+  --fg: #ecebe7;
+  --dim: #8b8b87;
+  --faint: #55554f;
+  --line: rgba(236, 235, 231, 0.12);
+  --accent: #ff5b1f;
+
+  --pad: clamp(1.25rem, 4vw, 3.5rem);
+  --wide: 125;
+  --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--fg);
+  background: var(--bg);
+  font-family: "Archivo", system-ui, sans-serif;
+  font-size: clamp(1rem, 0.94rem + 0.25vw, 1.125rem);
+  line-height: 1.55;
+  font-variation-settings: "wdth" 100;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection { background: var(--accent); color: var(--bg); }
+
+h1, h2, h3, p, ol { margin: 0; }
+ol { padding: 0; list-style: none; }
+
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  text-decoration-color: var(--faint);
+  transition: color 160ms var(--ease), text-decoration-color 160ms var(--ease);
+}
+a:hover { color: var(--accent); text-decoration-color: currentColor; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+.skip {
+  position: absolute;
+  left: var(--pad);
+  top: -4rem;
+  z-index: 10;
+  padding: 0.5rem 0.75rem;
+  background: var(--fg);
+  color: var(--bg);
+}
+.skip:focus { top: 1rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+/* ---- Top bar ---------------------------------------------------------- */
+
+.bar {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: calc(var(--pad) * 0.6) var(--pad);
+}
+
+.bar a { text-decoration: none; }
+
+.bar__name {
+  font-weight: 800;
+  font-variation-settings: "wdth" var(--wide);
+  letter-spacing: 0.02em;
+}
+
+.bar__nav { display: flex; gap: clamp(1rem, 3vw, 2.25rem); color: var(--dim); }
+.bar__nav a:hover { color: var(--fg); }
+
+/* ---- Hero ------------------------------------------------------------- */
+
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+}
+
+.hero__field {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero__inner {
+  position: relative;
+  width: 100%;
+  padding: 0 var(--pad) calc(var(--pad) * 1.25);
+  display: flex;
+  flex-direction: column-reverse;
+  gap: clamp(2rem, 6vh, 4rem);
+  pointer-events: none;
+}
+.hero__inner a { pointer-events: auto; }
+
+.hero__name {
+  display: flex;
+  flex-direction: column;
+  font-size: clamp(3.6rem, 13.2vw, 15.5rem);
+  font-weight: 800;
+  font-variation-settings: "wdth" var(--wide);
+  line-height: 0.84;
+  letter-spacing: -0.035em;
+}
+.hero__name span:last-child { padding-left: 0.42em; color: var(--accent); }
+
+.hero__about { color: var(--dim); max-width: 34ch; align-self: flex-end; }
+.hero__about > p:first-child { color: var(--fg); }
+
+.hero__elsewhere { display: flex; gap: 1.25rem; margin-top: 1.25rem; }
+
+/* entrance: the name sets in once, then nothing else moves on its own */
+@media (prefers-reduced-motion: no-preference) {
+  .hero__name span {
+    animation: set-in 900ms var(--ease) both;
+  }
+  .hero__name span:last-child { animation-delay: 90ms; }
+  .hero__about { animation: fade 900ms 350ms var(--ease) both; }
+
+  @keyframes set-in {
+    from { opacity: 0; transform: translateY(0.18em); font-variation-settings: "wdth" 62; }
+    to { opacity: 1; transform: none; font-variation-settings: "wdth" var(--wide); }
+  }
+  @keyframes fade { from { opacity: 0; } }
+}
+
+/* ---- Sections --------------------------------------------------------- */
+
+.section {
+  padding: clamp(5rem, 12vw, 10rem) var(--pad) 0;
+}
+
+.section__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem 2rem;
+  padding-bottom: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.section h2 {
+  font-size: clamp(2.5rem, 7.5vw, 6.5rem);
+  font-weight: 750;
+  font-variation-settings: "wdth" var(--wide);
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+}
+
+.section__note { color: var(--dim); max-width: 36ch; }
+
+/* ---- The index (projects, talks) -------------------------------------- */
+
+.index { border-top: 1px solid var(--line); }
+
+.row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 5fr) minmax(7rem, 2fr);
+  gap: 0.5rem var(--pad);
+  align-items: baseline;
+  padding: clamp(1.1rem, 2.2vw, 1.75rem) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.row__title {
+  font-size: clamp(1.35rem, 2.6vw, 2.25rem);
+  font-weight: 600;
+  font-variation-settings: "wdth" 112;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+
+/* the whole row is the title's link target */
+.row__title a { text-decoration: none; }
+.row__title a::after { content: ""; position: absolute; inset: 0; }
+
+.row__desc { color: var(--dim); max-width: 52ch; }
+
+.row__links,
+.row__meta {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1.1rem;
+  color: var(--dim);
+  font-size: 0.9em;
+}
+.row__links a { position: relative; z-index: 1; }
+
+.row__meta span + span::before { content: "·"; margin-right: 1.1rem; color: var(--faint); }
+
+/* The title nudges with padding, not a transform: a transform would make the
+   link the containing block for its ::after and shrink the click target. */
+.row__title { transition: padding 300ms var(--ease); }
+.row__title a { transition: color 200ms var(--ease); }
+.row__desc { transition: color 200ms var(--ease), transform 300ms var(--ease); }
+
+@media (hover: hover) {
+  .row:hover .row__title { padding-left: 0.5rem; }
+  .row:hover .row__title a { color: var(--accent); }
+  .row:hover .row__desc { color: var(--fg); transform: translateX(0.5rem); }
+}
+
+/* ---- Contact ---------------------------------------------------------- */
+
+.section--contact { padding-bottom: clamp(5rem, 10vw, 8rem); }
+
+.contact__mail {
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+  font-size: clamp(1.6rem, 5.2vw, 4.75rem);
+  font-weight: 600;
+  font-variation-settings: "wdth" 112;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+.contact__mail a { text-decoration-thickness: 2px; text-underline-offset: 0.16em; }
+
+.contact__more { margin-top: 1.5rem; color: var(--dim); max-width: 56ch; }
+
+/* ---- Footer ----------------------------------------------------------- */
+
+.foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.5rem var(--pad) 2rem;
+  border-top: 1px solid var(--line);
+  color: var(--faint);
+  font-size: 0.875rem;
+}
+
+/* ---- Hover preview for talks ------------------------------------------ */
+
+.preview {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 4;
+  width: clamp(14rem, 22vw, 20rem);
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(-100vw, 0, 0);
+  transition: opacity 180ms var(--ease);
+  background: #161616;
+}
+.preview.is-on { opacity: 1; }
+
+@media (hover: none) { .preview { display: none; } }
+
+/* ---- Small screens ---------------------------------------------------- */
+
+@media (max-width: 52rem) {
+  .hero__inner { flex-direction: column; }
+  .hero__name { font-size: 16vw; }
+  .hero__about { align-self: flex-start; }
+  .row { grid-template-columns: 1fr; }
+  .row__links,
+  .row__meta { justify-content: flex-start; margin-top: 0.25rem; }
+}
