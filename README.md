@@ -3,7 +3,7 @@
 The source of [austinkurpuis.com](https://austinkurpuis.com/): one static page, no framework and no build step.
 
 - `public/index.html`: the page
-- `public/assets/site.css`, `public/assets/site.js`: styles, the hero's dot field, and the talk previews
+- `public/assets/site.css`, `public/assets/site.js`: styles and the hero's dot field
 - `public/projects/`, `public/speaking/`: redirects from the old site's URLs to `/#projects` and `/#talks`
 - `public/CNAME`: the custom domain. It ships with every deploy; without it GitHub Pages drops the domain
 

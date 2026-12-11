@@ -258,27 +258,6 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
   font-size: 0.875rem;
 }
 
-/* ---- Hover preview for talks ------------------------------------------ */
-
-.preview {
-  position: fixed;
-  left: 0;
-  top: 0;
-  z-index: 4;
-  width: clamp(14rem, 22vw, 20rem);
-  aspect-ratio: 16 / 9;   /* crops the letterbox bars off YouTube's 4:3 thumbnails */
-  object-fit: cover;
-  object-position: center;
-  pointer-events: none;
-  opacity: 0;
-  transform: translate3d(-100vw, 0, 0);
-  transition: opacity 180ms var(--ease);
-  background: #161616;
-}
-.preview.is-on { opacity: 1; }
-
-@media (hover: none) { .preview { display: none; } }
-
 /* ---- Small screens ---------------------------------------------------- */
 
 @media (max-width: 52rem) {

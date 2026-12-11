@@ -1,4 +1,4 @@
-// austinkurpuis.com: the hero's dot field and the talk previews. No dependencies.
+// austinkurpuis.com: the hero's dot field. No dependencies.
 
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
@@ -85,48 +85,5 @@ function dotField(canvas) {
   hero.addEventListener("pointerleave", () => { active = false; wake(); });
 }
 
-// ---- Talk previews --------------------------------------------------------
-// Rows with data-preview show their thumbnail above the pointer.
-
-function previews(img) {
-  const rows = document.querySelectorAll(".row[data-preview]");
-  if (!rows.length || !finePointer) return;
-
-  for (const row of rows) new Image().src = row.dataset.preview;
-
-  const pos = { x: 0, y: 0 }, cur = { x: 0, y: 0 };
-  let frame = 0, shown = false;
-
-  function place() {
-    const k = reduceMotion ? 1 : 0.2;
-    cur.x += (pos.x - cur.x) * k;
-    cur.y += (pos.y - cur.y) * k;
-    // above and right of the pointer, so the row being read stays uncovered
-    img.style.transform = `translate3d(${cur.x + 20}px, ${cur.y - img.offsetHeight - 28}px, 0)`;
-    const settled = Math.abs(pos.x - cur.x) < 0.3 && Math.abs(pos.y - cur.y) < 0.3;
-    frame = shown && !settled ? requestAnimationFrame(place) : 0;
-  }
-
-  for (const row of rows) {
-    row.addEventListener("pointerenter", (e) => {
-      img.src = row.dataset.preview;
-      if (!shown) { cur.x = pos.x = e.clientX; cur.y = pos.y = e.clientY; }
-      shown = true;
-      img.classList.add("is-on");
-      if (!frame) frame = requestAnimationFrame(place);
-    });
-    row.addEventListener("pointermove", (e) => {
-      pos.x = e.clientX; pos.y = e.clientY;
-      if (!frame) frame = requestAnimationFrame(place);
-    });
-    row.addEventListener("pointerleave", () => {
-      shown = false;
-      img.classList.remove("is-on");
-    });
-  }
-}
-
 const field = document.querySelector(".hero__field");
 if (field) dotField(field);
-const preview = document.querySelector(".preview");
-if (preview) previews(preview);
