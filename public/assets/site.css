@@ -11,6 +11,7 @@
   --line: rgba(242, 242, 240, 0.12);
   --accent: #4d7cff;
   --accent-rgb: 77, 124, 255;
+  --mono: "Martian Mono", ui-monospace, "SF Mono", Menlo, monospace;
 
   --pad: clamp(1.25rem, 4vw, 3.5rem);
   --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
@@ -82,6 +83,33 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 }
 .skip:focus { top: 1rem; }
 
+/* ---- The second voice: monospace, lowercase, for anything that is data
+   rather than prose (nav, numbers, languages, durations, addresses). */
+
+.bar,
+.hero__elsewhere,
+.section__note,
+.row__title::before,
+.feature h3::before,
+.row__links,
+.row__meta,
+.feature__side,
+.more,
+.contact__mail,
+.foot {
+  font-family: var(--mono);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.bar,
+.hero__elsewhere,
+.section__note,
+.more { font-size: 0.85em; }
+.row__links,
+.row__meta,
+.feature__side { font-size: 0.8em; }
+
 /* ---- Top bar ---------------------------------------------------------- */
 
 .bar {
@@ -96,7 +124,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 
 .bar a { text-decoration: none; }
 
-.bar__name { font-weight: 600; letter-spacing: -0.01em; }
+.bar__name { font-weight: 600; }
 
 .bar__nav { display: flex; gap: clamp(1rem, 3vw, 2.25rem); color: var(--fg); }
 .bar__nav a { opacity: 0.6; transition: opacity 160ms var(--ease); }
@@ -257,7 +285,6 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
   justify-content: flex-end;
   gap: 1.1rem;
   color: var(--dim);
-  font-size: 0.875em;
 }
 .row__links a { position: relative; z-index: 1; }
 
@@ -313,7 +340,6 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
   justify-items: end;
   gap: 0.35rem;
   color: var(--dim);
-  font-size: 0.875em;
 }
 .feature__side a { position: relative; z-index: 1; }
 .feature__lang { color: var(--faint); }
@@ -333,7 +359,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 
 .contact__mail {
   margin-top: clamp(1.5rem, 3vw, 2.5rem);
-  font-size: clamp(1.5rem, 5.4vw, 5.5rem);
+  font-size: clamp(1.15rem, 4.4vw, 4.5rem);
   font-weight: 300;
   letter-spacing: -0.045em;
   line-height: 1.05;
@@ -363,7 +389,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
   padding: 1.5rem var(--pad) 2rem;
   border-top: 1px solid var(--line);
   color: var(--faint);
-  font-size: 0.875rem;
+  font-size: 0.8rem;
 }
 .foot--spaced { margin-top: clamp(5rem, 10vw, 8rem); }
 
