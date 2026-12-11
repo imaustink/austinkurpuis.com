@@ -9,6 +9,7 @@
     "url": "https://github.com/imaustink/austinkurpuis.com"
   },
   "scripts": {
+    "dev": "node scripts/dev.mjs",
     "start": "serve public/"
   },
   "dependencies": {

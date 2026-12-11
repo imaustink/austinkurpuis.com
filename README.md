@@ -11,9 +11,12 @@ The source of [austinkurpuis.com](https://austinkurpuis.com/): one static page, 
 ## Develop
 
 ```sh
-npm install
-npm start
+npm run dev
 ```
+
+Serves `public/` at http://localhost:4000 with live reload: a CSS change swaps
+the stylesheet in place, anything else reloads the page. It needs only Node,
+no `npm install`. `PORT=5000 npm run dev` picks another port.
 
 ## Deploy
 
