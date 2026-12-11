@@ -33,7 +33,7 @@
   <main id="main">
     <header class="page-head">
       <h1>Projects</h1>
-      <p>Kubernetes tooling for Macs and the house, a platform for small clusters, one for AI agents, and a few things built for fun.</p>
+      <p>Kubernetes tooling for Macs, the house and the browser, a platform for small clusters, one for AI agents, and a few things built for fun.</p>
     </header>
 
     <section class="section" aria-label="Notable projects">
@@ -69,6 +69,18 @@
           <p class="feature__side">
             <span class="feature__lang">Go, TypeScript</span>
             <a href="https://github.com/imaustink/aktis">GitHub</a>
+          </p>
+        </li>
+        <li class="feature">
+          <h3><a href="https://browser-k8s.kurpuis.com/">browser-k8s</a></h3>
+          <div class="feature__body">
+            <p class="feature__lede">A real Kubernetes cluster that runs inside a browser tab.</p>
+            <p>The API server, kubelet and containerd boot in an x86 machine emulated by v86, with SQLite standing in for etcd, and pods run real containers. There&#x27;s no server behind it, only static files, so it works as a sandbox for learning kubectl: break the cluster, reload the page, get a fresh one.</p>
+          </div>
+          <p class="feature__side">
+            <span class="feature__lang">TypeScript, Shell</span>
+            <a href="https://browser-k8s.kurpuis.com/">Try it</a>
+            <a href="https://github.com/imaustink/browser-k8s">GitHub</a>
           </p>
         </li>
         <li class="feature">
