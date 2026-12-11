@@ -9,8 +9,8 @@
   --dim: #8e8e8a;
   --faint: #54544f;
   --line: rgba(242, 242, 240, 0.12);
-  --accent: #d6ff3d;
-  --accent-rgb: 214, 255, 61;
+  --accent: #4d7cff;
+  --accent-rgb: 77, 124, 255;
 
   --pad: clamp(1.25rem, 4vw, 3.5rem);
   --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
