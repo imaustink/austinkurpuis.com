@@ -1,6 +1,7 @@
 /* austinkurpuis.com
-   Sora, monochrome: white and greys on near-black, no accent color.
-   Hierarchy comes from size, weight and grey levels; hairlines, not boxes. */
+   Sora on near-black, white and greys, and one signal colour that only
+   appears where something answers you: the terrain under the pointer, a row
+   being hovered, a link. Hairlines, not boxes. */
 
 :root {
   --bg: #0a0a0b;
@@ -8,6 +9,8 @@
   --dim: #8e8e8a;
   --faint: #54544f;
   --line: rgba(242, 242, 240, 0.12);
+  --accent: #d6ff3d;
+  --accent-rgb: 214, 255, 61;
 
   --pad: clamp(1.25rem, 4vw, 3.5rem);
   --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
@@ -40,7 +43,19 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-::selection { background: var(--fg); color: var(--bg); }
+::selection { background: var(--accent); color: var(--bg); }
+
+/* film grain over everything, so the black has some tooth */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
 
 h1, h2, h3, p, ol, ul { margin: 0; }
 ol, ul { padding: 0; list-style: none; }
@@ -53,8 +68,8 @@ a {
   text-decoration-color: var(--faint);
   transition: color 160ms var(--ease), text-decoration-color 160ms var(--ease);
 }
-a:hover { color: var(--fg); text-decoration-color: currentColor; }
-a:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; border-radius: 2px; }
+a:hover { color: var(--fg); text-decoration-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
 
 .skip {
   position: absolute;
@@ -72,7 +87,7 @@ a:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; border-radi
 .bar {
   position: absolute;
   inset: 0 0 auto 0;
-  z-index: 5;
+  z-index: 20;
   display: flex;
   justify-content: space-between;
   align-items: baseline;
@@ -83,8 +98,10 @@ a:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; border-radi
 
 .bar__name { font-weight: 600; letter-spacing: -0.01em; }
 
-.bar__nav { display: flex; gap: clamp(1rem, 3vw, 2.25rem); color: var(--dim); }
-.bar__nav a[aria-current="page"] { color: var(--fg); }
+.bar__nav { display: flex; gap: clamp(1rem, 3vw, 2.25rem); color: var(--fg); }
+.bar__nav a { opacity: 0.6; transition: opacity 160ms var(--ease); }
+.bar__nav a:hover,
+.bar__nav a[aria-current="page"] { opacity: 1; }
 
 /* ---- Hero ------------------------------------------------------------- */
 
@@ -118,12 +135,12 @@ a:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; border-radi
 .hero__name {
   display: flex;
   flex-direction: column;
-  font-size: clamp(3.4rem, 12.5vw, 14rem);
-  font-weight: 600;
-  line-height: 0.9;
-  letter-spacing: -0.05em;
+  font-size: clamp(3.6rem, 14vw, 16rem);
+  font-weight: 700;
+  line-height: 0.86;
+  letter-spacing: -0.06em;
 }
-.hero__name span:last-child { color: var(--dim); }
+.hero__name span:first-child { font-weight: 200; letter-spacing: -0.055em; }
 
 .hero__about { color: var(--dim); max-width: 34ch; align-self: flex-end; }
 .hero__about > p:first-child { color: var(--fg); }
@@ -145,14 +162,15 @@ a:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; border-radi
 .page-head {
   padding: clamp(8rem, 18vw, 13rem) var(--pad) 0;
   display: grid;
-  gap: 1.5rem;
+  gap: clamp(2.25rem, 4.5vw, 4rem);
 }
 .page-head h1 {
-  font-size: clamp(3rem, 9vw, 8rem);
-  font-weight: 600;
-  line-height: 0.95;
-  letter-spacing: -0.05em;
+  font-size: clamp(3.6rem, 14vw, 16rem);
+  font-weight: 700;
+  line-height: 0.86;
+  letter-spacing: -0.06em;
 }
+.page-head + .section { padding-top: clamp(3rem, 7vw, 6rem); }
 .page-head p { color: var(--dim); max-width: 46ch; }
 
 /* ---- Sections --------------------------------------------------------- */
@@ -171,17 +189,18 @@ a:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; border-radi
 }
 
 .section h2 {
-  font-size: clamp(2.25rem, 6.5vw, 5.5rem);
-  font-weight: 600;
-  line-height: 0.95;
-  letter-spacing: -0.045em;
+  font-size: clamp(2.75rem, 9vw, 8.5rem);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.06em;
 }
 
 .section__note { color: var(--dim); max-width: 36ch; }
 
 /* ---- The index (projects, talks) -------------------------------------- */
 
-.index { border-top: 1px solid var(--line); }
+.index { border-top: 1px solid var(--line); counter-reset: n; }
+.index > li { counter-increment: n; }
 
 .row {
   position: relative;
@@ -191,10 +210,23 @@ a:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; border-radi
   align-items: baseline;
   padding: clamp(1.1rem, 2.2vw, 1.75rem) 0;
   border-bottom: 1px solid var(--line);
+  isolation: isolate;
+}
+
+/* hover: the accent wipes across the full width and the row inverts */
+.row::before {
+  content: "";
+  position: absolute;
+  inset: -1px calc(var(--pad) * -1);
+  z-index: -1;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 420ms var(--ease);
 }
 
 .row__title {
-  font-size: clamp(1.3rem, 2.4vw, 2.1rem);
+  font-size: clamp(1.4rem, 2.8vw, 2.5rem);
   font-weight: 500;
   line-height: 1.15;
   letter-spacing: -0.03em;
@@ -202,6 +234,19 @@ a:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; border-radi
 
 /* the whole row is the title's link target */
 .row__title a { text-decoration: none; }
+.row__title,
+.feature h3 { display: flex; align-items: flex-start; }
+.row__title::before,
+.feature h3::before {
+  content: counter(n, decimal-leading-zero);
+  flex: none;
+  width: 2.6em;
+  padding-top: 0.45em;
+  font-size: 0.36em;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--faint);
+}
 .row__title a::after { content: ""; position: absolute; inset: 0; }
 
 .row__desc { color: var(--dim); max-width: 52ch; }
@@ -221,11 +266,21 @@ a:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; border-radi
 /* The title nudges with padding, not a transform: a transform would make the
    link the containing block for its ::after and shrink the click target. */
 .row__title { transition: padding 300ms var(--ease); }
-.row__desc { transition: color 200ms var(--ease), transform 300ms var(--ease); }
+.row__desc { transition: transform 300ms var(--ease); }
+.row > *,
+.row__title::before,
+.row a { transition: color 200ms var(--ease), padding 300ms var(--ease), transform 300ms var(--ease); }
 
 @media (hover: hover) {
-  .row:hover .row__title { padding-left: 0.5rem; }
-  .row:hover .row__desc { color: var(--fg); transform: translateX(0.5rem); }
+  .row:hover::before { transform: scaleX(1); }
+  .row:hover,
+  .row:hover > *,
+  .row:hover a,
+  .row:hover .row__title::before,
+  .row:hover .row__meta span::before { color: var(--bg); }
+  .row:hover a { text-decoration-color: currentColor; }
+  .row:hover .row__title { padding-left: 1rem; }
+  .row:hover .row__desc { transform: translateX(1rem); }
 }
 
 /* ---- Featured projects (the projects page) ---------------------------- */
@@ -264,7 +319,10 @@ a:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; border-radi
 .feature__lang { color: var(--faint); }
 
 @media (hover: hover) {
-  .feature:hover h3 { padding-left: 0.5rem; }
+  .feature h3 a { transition: color 200ms var(--ease); }
+  .feature:hover h3 { padding-left: 0.75rem; }
+  .feature:hover h3 a,
+  .feature:hover h3::before { color: var(--accent); }
 }
 
 .more { padding-top: clamp(1.5rem, 3vw, 2.25rem); color: var(--dim); }
@@ -275,15 +333,26 @@ a:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; border-radi
 
 .contact__mail {
   margin-top: clamp(1.5rem, 3vw, 2.5rem);
-  font-size: clamp(1.5rem, 4.8vw, 4.5rem);
-  font-weight: 500;
+  font-size: clamp(1.5rem, 5.4vw, 5.5rem);
+  font-weight: 300;
   letter-spacing: -0.045em;
   line-height: 1.05;
   overflow-wrap: anywhere;
 }
 .contact__mail a { text-decoration-thickness: 2px; text-underline-offset: 0.16em; }
+.contact__mail a:hover { color: var(--accent); }
 
 .contact__more { margin-top: 1.5rem; color: var(--dim); max-width: 56ch; }
+
+/* ---- Reveal (site.js adds .reveal, then .in once seen) --------------- */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(1.5rem);
+  transition: opacity 700ms var(--ease), transform 900ms var(--ease);
+  transition-delay: calc(var(--i, 0) * 55ms);
+}
+.reveal.in { opacity: 1; transform: none; }
 
 /* ---- Footer ----------------------------------------------------------- */
 
@@ -302,7 +371,7 @@ a:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; border-radi
 
 @media (max-width: 52rem) {
   .hero__inner { flex-direction: column; }
-  .hero__name { font-size: 17vw; }
+  .hero__name { font-size: 18.5vw; }
   .hero__about { align-self: flex-start; }
   .row,
   .feature { grid-template-columns: 1fr; }
