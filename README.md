@@ -1,21 +1,25 @@
 # austinkurpuis.com
 
-This repository holds all of the source code associated with [www.austinkurpuis.com](https://www.austinkurpuis.com/).
+The source of [austinkurpuis.com](https://austinkurpuis.com/): one static page, no framework and no build step.
 
-The current version hosted on [AWS Cloud Front](https://aws.amazon.com/cloudfront/) using most the new bells and whistles; such as [HTTP/2](https://aws.amazon.com/about-aws/whats-new/2016/09/amazon-cloudfront-now-supports-http2/) and [IPV6](https://aws.amazon.com/about-aws/whats-new/2016/10/ipv6-support-for-cloudfront-waf-and-s3-transfer-acceleration/). The cost is around $0.51/month.
-
-It makes use of [Bootstrap 5](https://getbootstrap.com/) and the particles on the home page are made using [ParticleJS](https://github.com/VincentGarreau/particles.js/).
+- `public/index.html`: the page
+- `public/assets/site.css`, `public/assets/site.js`: styles, the hero's dot terrain, and rows that slide in on scroll
+- `public/projects/`: notable projects, then smaller ones
+- `public/speaking/`: redirect from the old site's URL to `/#talks`
+- `public/CNAME`: the custom domain. It ships with every deploy; without it GitHub Pages drops the domain
 
 ## Develop
 
-### dev
+```sh
+npm run dev
+```
 
-```npm dev```
+Serves `public/` at http://localhost:4000 with live reload: a CSS change swaps
+the stylesheet in place, anything else reloads the page. It needs only Node,
+no `npm install`. `PORT=5000 npm run dev` picks another port.
 
-Start dev server.
+## Deploy
 
-### deploy
+A push to `master` deploys `public/` to GitHub Pages (`.github/workflows/pages.yml`).
 
-```npm deploy```
-
-Publish to S3, and invalidate CloudFront cache.
+The Pages settings and the `austinkurpuis.com` DNS records live in the homelab repo: the repo's Pages config in `terraform/github/repos/austinkurpuis.com.yaml`, and the records as `DNSEndpoint`s for external-dns.
