@@ -1,0 +1,35 @@
+name: Deploy to GitHub Pages
+
+# The site is the public/ folder as-is: no build step.
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      # public/CNAME must ship with every deploy: with Pages deployed from
+      # Actions, a deploy without it resets the custom domain.
+      - run: test "$(cat public/CNAME)" = "austinkurpuis.com"
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+      - id: deployment
+        uses: actions/deploy-pages@v4
