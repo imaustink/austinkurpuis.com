@@ -271,8 +271,9 @@ async function terrain(canvas) {
         if (wet > 0.002) {
           const g = shownGlow[idx];
           col = FG.map((c, j) => Math.round(c + (ACCENT[j] - c) * wet));
-          a += (Math.min(1, (0.78 + 0.22 * g) * Math.max(fade, 0.85)) - a) * wet;
-          s += (Math.max(1.6 * dot, size * (1.6 + 0.6 * g)) - s) * wet;
+          // capped so the lake doesn't shout: 0.55 opacity at the lower bound, 0.7 at the upper
+          a += ((0.55 + 0.15 * g) * Math.max(fade, 0.85) - a) * wet;
+          s += (Math.max(1.5 * dot, size * (1.4 + 0.35 * g)) - s) * wet;
         }
         if (foundK > 0 && idx === S.found.y) { beacon = [sx, sy, size]; s *= 1 + foundK; a = Math.max(a, foundK); }
       }
