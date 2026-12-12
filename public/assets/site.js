@@ -14,7 +14,8 @@ const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 // measure, and lower the water whenever the result is lower. The run is
 // planned up front from the exact probabilities, then played back: dots under
 // the water are blue, brighter the more likely they are to be measured.
-// When the minimum is found it glows, a wave crosses the plane, and it stops.
+// When the minimum is found it glows and a wave crosses the plane; then the
+// camera pans to put it at the centre and slowly circles it.
 
 const MOON = { url: "/assets/moon.bin", rows: 128, cols: 160 };
 
@@ -26,7 +27,9 @@ async function terrain(canvas) {
   const CAM_H = 1.25;         // camera height above the plane
   const AMP = 0.5;            // height of the relief, world units
   // pacing: every step takes at most a second
-  const ITER = 0.2, BATCH = 1, DROP = 1, MISS = 0.6, DRAIN = 0.8, SETTLE = 3;
+  const ITER = 0.2, BATCH = 1, DROP = 1, MISS = 0.6, DRAIN = 0.8;
+  // after the minimum is found: wait, pan to it, then circle it
+  const PAN_AT = 1.2, PAN = 3.5, RAMP = 4, ORBIT = (2 * Math.PI) / 120;   // one lap in two minutes
   const TAU_WET = 0.3, TAU_GLOW = 0.25;   // seconds for a dot's colour to settle
   // colours come from the stylesheet. Safari can run this before the
   // stylesheet applies, when the variables read as empty (and every dot would
@@ -45,19 +48,19 @@ async function terrain(canvas) {
     grid = Float32Array.from(new Uint8Array(await res.arrayBuffer()), (b) => b / 127.5 - 1);
   } catch { return; }
 
-  // the latitude band is mirrored sideways, so the plane never ends
-  function height(r, i) {
-    let c = i + MOON.cols / 2;
-    const period = 2 * MOON.cols;
-    c = ((c % period) + period) % period;
-    if (c >= MOON.cols) c = period - 1 - c;
-    return grid[r * MOON.cols + c];
-  }
+  // the patch is mirrored in both directions, so the plane never ends,
+  // whichever way the camera turns
+  const mirror = (n, size) => {
+    const period = 2 * size;
+    n = ((n % period) + period) % period;
+    return n >= size ? period - 1 - n : n;
+  };
+  const height = (r, i) => grid[mirror(r, MOON.rows) * MOON.cols + mirror(i + MOON.cols / 2, MOON.cols)];
 
-  const R0 = Math.ceil(NEAR / ROW_STEP), R1 = Math.min(MOON.rows - 1, Math.floor(FAR / ROW_STEP));
+  const R1 = Math.floor(FAR / ROW_STEP);
   let w = 0, h = 0, f = 1, horizon = 0, stride = 1, dot = 1, iMax = 0;
   let N = 0, cellR, cellI, idxOf, idxReach = 0, vals, shownWet, shownGlow;
-  let events, ripples, drains, done = 0, T = 0, snap = true;
+  let events, ripples, drains, T = 0, snap = true;
   let last = 0, frame = 0, visible = true, replan = 0;
 
   function layout() {
@@ -77,21 +80,62 @@ async function terrain(canvas) {
     return changed;
   }
 
-  // ---- the search space: every dot this screen shows
-  function space() {
-    const rs = [], is = [], cx = w / 2, width = 2 * iMax + 1;
-    idxReach = iMax;
-    idxOf = new Int32Array((R1 + 1) * width).fill(-1);
-    for (let r = R1; r >= R0; r--) {
-      if (r % stride) continue;
-      const z = r * ROW_STEP, reach = Math.floor(((cx + 24) * z) / f / STEP);
-      for (let i = -reach; i <= reach; i++) {
-        if (i % stride) continue;
-        if (horizon + ((CAM_H - height(r, i) * AMP) / z) * f > h + 4) continue;
-        idxOf[r * width + i + iMax] = rs.length;
-        rs.push(r); is.push(i);
+  // ---- the camera: a point on the plane (x across, z away) and a heading
+  const HOME = { x: 0, z: 0, yaw: 0 };
+
+  function camera() {
+    const fin = events && events.length ? events[events.length - 1] : null;
+    if (!fin || fin.kind !== "found" || T < fin.t + PAN_AT) return HOME;
+    const px = cellI[fin.y] * STEP, pz = cellR[fin.y] * ROW_STEP;
+    // far enough back that the minimum sits mid-way down the band of ground
+    const drop = CAM_H - vals[fin.y] * AMP;
+    const dist = Math.min(11, Math.max(4, (drop * f) / (0.5 * (h - horizon))));
+    const u = ease((T - fin.t - PAN_AT) / PAN);
+    const tau = Math.max(0, T - fin.t - PAN_AT - PAN);
+    const yaw = ORBIT * (tau < RAMP ? (tau * tau) / (2 * RAMP) : tau - RAMP / 2);   // eases in
+    return {
+      x: (px - dist * Math.sin(yaw)) * u,
+      z: (pz - dist * Math.cos(yaw)) * u,
+      yaw,
+    };
+  }
+
+  // call fn(r, i, xc, zc) for every grid dot the camera sees, xc and zc in camera space
+  function visit(cam, fn) {
+    const sn = Math.sin(cam.yaw), cs = Math.cos(cam.yaw);
+    const half = (w / 2 + 24) / f;             // half the view's width, per unit of depth
+    // the view's footprint on the plane, as a box of rows and columns
+    let x0 = Infinity, x1 = -Infinity, z0 = Infinity, z1 = -Infinity;
+    for (const zc of [NEAR, FAR]) for (const xc of [-half * zc, half * zc]) {
+      const x = cam.x + xc * cs + zc * sn, z = cam.z - xc * sn + zc * cs;
+      x0 = Math.min(x0, x); x1 = Math.max(x1, x); z0 = Math.min(z0, z); z1 = Math.max(z1, z);
+    }
+    x0 = Math.min(x0, cam.x); x1 = Math.max(x1, cam.x); z0 = Math.min(z0, cam.z); z1 = Math.max(z1, cam.z);
+    for (let r = Math.floor(z1 / ROW_STEP); r >= Math.ceil(z0 / ROW_STEP); r--) {
+      if (stride > 1 && r & 1) continue;
+      const dz = r * ROW_STEP - cam.z;
+      for (let i = Math.ceil(x0 / STEP); i <= Math.floor(x1 / STEP); i++) {
+        if (stride > 1 && i & 1) continue;
+        const dx = i * STEP - cam.x;
+        const zc = dx * sn + dz * cs;
+        if (zc < NEAR || zc > FAR) continue;
+        const xc = dx * cs - dz * sn;
+        if (Math.abs(xc) > half * zc) continue;
+        fn(r, i, xc, zc);
       }
     }
+  }
+
+  // ---- the search space: every dot this screen shows from the starting view
+  function space() {
+    const rs = [], is = [], width = 2 * iMax + 1;
+    idxReach = iMax;
+    idxOf = new Int32Array((R1 + 1) * width).fill(-1);
+    visit(HOME, (r, i, xc, zc) => {
+      if (horizon + ((CAM_H - height(r, i) * AMP) / zc) * f > h + 4) return;
+      idxOf[r * width + i + iMax] = rs.length;
+      rs.push(r); is.push(i);
+    });
     cellR = Int32Array.from(rs); cellI = Int32Array.from(is);
     N = rs.length;
     vals = Float32Array.from(rs, (r, k) => height(r, is[k]));
@@ -104,7 +148,7 @@ async function terrain(canvas) {
   function plan() {
     space();
     events = []; ripples = []; drains = [];
-    if (!N) { done = 0; return; }
+    if (!N) return;
     let t = 0, oracle = 0, top = -Infinity;
     for (const v of vals) top = Math.max(top, v);
     // step 0: measuring the even superposition picks the first threshold at random
@@ -141,7 +185,6 @@ async function terrain(canvas) {
     events.push({ t, kind: "found", y });
     ripples.push({ t, x: y, amp: 0.8 });
     ripples.push({ t: t + 0.15, x: y, amp: 1, wide: true });
-    done = t + SETTLE;
   }
 
   // what the timeline says at time T
@@ -176,67 +219,60 @@ async function terrain(canvas) {
     const cx = w / 2, width = 2 * idxReach + 1;
     let beacon = null;
 
-    for (let r = R1; r >= R0; r--) {
-      if (r % stride) continue;
-      const z = r * ROW_STEP;
+    visit(camera(), (r, i, xc, z) => {
       const depth = (z - NEAR) / (FAR - NEAR);              // 0 near, 1 far
       // dim at the horizon and again close to the camera
       const fade = Math.min(1, (1 - depth) * 3) * (0.35 + 0.65 * Math.min(1, depth * 2.2));
       const size = Math.max(0.9, 3 / Math.sqrt(z)) * dot;
-      // the half-width of the plane the camera sees at this depth, plus a margin
-      const reach = Math.floor(((cx + 24) * z) / f / STEP);
-      for (let i = -reach; i <= reach; i++) {
-        if (i % stride) continue;
-        const v = height(r, i);
-        let ripple = 0;
-        for (const p of live) {
-          const d = Math.hypot((r - p.r) * ROW_STEP, (i - p.i) * STEP);
-          if (p.wide) {
-            // one smooth crest that crosses the whole plane in under two seconds
-            const dd = d - p.age * 7;
-            if (dd > -1.2 && dd < 1.2)
-              ripple += p.amp * 0.07 * Math.exp(-((dd / 0.4) ** 2)) * Math.exp(-d / 16) * (1 - ease((p.age - 1.8) / 0.8));
-            continue;
-          }
-          const front = p.age * 0.7;
-          if (d > front) continue;
-          ripple += p.amp * 0.13 * Math.sin((d - front) * 9) *
-            Math.exp(-p.age / 0.55) * Math.exp(-d / 0.65) * ease((front - d) / 0.2);
+      const v = height(r, i);
+      let ripple = 0;
+      for (const p of live) {
+        const d = Math.hypot((r - p.r) * ROW_STEP, (i - p.i) * STEP);
+        if (p.wide) {
+          // one smooth crest that crosses the whole plane in under two seconds
+          const dd = d - p.age * 7;
+          if (dd > -1.2 && dd < 1.2)
+            ripple += p.amp * 0.07 * Math.exp(-((dd / 0.4) ** 2)) * Math.exp(-d / 16) * (1 - ease((p.age - 1.8) / 0.8));
+          continue;
         }
-        const sy = horizon + ((CAM_H - v * AMP - ripple) / z) * f;
-        if (sy > h + 4) continue;
-        const sx = cx + ((i * STEP) / z) * f;
-        const k = (v + 1) / 2;
-        let a = Math.min(1, (0.18 + 0.82 * k * k) * fade * 1.25);
-        let s = size * (0.7 + 0.7 * k), col = null;
-        const lift = Math.min(1, Math.abs(ripple) * 10);
-
-        const idx = i < -idxReach || i > idxReach ? -1 : idxOf[r * width + i + idxReach];
-        if (idx >= 0) {
-          // under the water means strictly lower than the threshold (the oracle's
-          // test), plus the cell that sets it; cells that only tie with it stay dry
-          shownWet[idx] += ((vals[idx] < S.level || idx === S.y ? 1 : 0) - shownWet[idx]) * kWet;
-          shownGlow[idx] += (S.glow - shownGlow[idx]) * kGlow;
-          const wet = shownWet[idx];
-          if (wet > 0.002) {
-            const g = shownGlow[idx];
-            col = FG.map((c, j) => Math.round(c + (ACCENT[j] - c) * wet));
-            a += (Math.min(1, (0.78 + 0.22 * g) * Math.max(fade, 0.85)) - a) * wet;
-            s += (Math.max(1.6 * dot, size * (1.6 + 0.6 * g)) - s) * wet;
-          }
-          if (foundK > 0 && idx === S.found.y) { beacon = [sx, sy, size]; s *= 1 + foundK; a = Math.max(a, foundK); }
-        }
-        if (foundK > 0 && !(idx >= 0 && idx === S.found.y)) a *= 1 - 0.3 * foundK;
-        a = Math.min(1, a + lift * 0.6 * Math.max(fade, 0.4));
-        s *= 1 + lift * 0.5;
-        if (a <= 0.01) continue;
-        ctx.globalAlpha = a;
-        ctx.fillStyle = col ? `rgb(${col})` : FG_CSS;
-        ctx.beginPath();
-        ctx.arc(sx, sy, s * 0.565, 0, 6.2832);
-        ctx.fill();
+        const front = p.age * 0.7;
+        if (d > front) continue;
+        ripple += p.amp * 0.13 * Math.sin((d - front) * 9) *
+          Math.exp(-p.age / 0.55) * Math.exp(-d / 0.65) * ease((front - d) / 0.2);
       }
-    }
+      const sy = horizon + ((CAM_H - v * AMP - ripple) / z) * f;
+      if (sy > h + 4) return;
+      const sx = cx + (xc / z) * f;
+      const k = (v + 1) / 2;
+      let a = Math.min(1, (0.18 + 0.82 * k * k) * fade * 1.25);
+      let s = size * (0.7 + 0.7 * k), col = null;
+      const lift = Math.min(1, Math.abs(ripple) * 10);
+
+      const idx = r < 0 || r > R1 || i < -idxReach || i > idxReach ? -1 : idxOf[r * width + i + idxReach];
+      if (idx >= 0) {
+        // under the water means strictly lower than the threshold (the oracle's
+        // test), plus the cell that sets it; cells that only tie with it stay dry
+        shownWet[idx] += ((vals[idx] < S.level || idx === S.y ? 1 : 0) - shownWet[idx]) * kWet;
+        shownGlow[idx] += (S.glow - shownGlow[idx]) * kGlow;
+        const wet = shownWet[idx];
+        if (wet > 0.002) {
+          const g = shownGlow[idx];
+          col = FG.map((c, j) => Math.round(c + (ACCENT[j] - c) * wet));
+          a += (Math.min(1, (0.78 + 0.22 * g) * Math.max(fade, 0.85)) - a) * wet;
+          s += (Math.max(1.6 * dot, size * (1.6 + 0.6 * g)) - s) * wet;
+        }
+        if (foundK > 0 && idx === S.found.y) { beacon = [sx, sy, size]; s *= 1 + foundK; a = Math.max(a, foundK); }
+      }
+      if (foundK > 0 && !(idx >= 0 && idx === S.found.y)) a *= 1 - 0.3 * foundK;
+      a = Math.min(1, a + lift * 0.6 * Math.max(fade, 0.4));
+      s *= 1 + lift * 0.5;
+      if (a <= 0.01) return;
+      ctx.globalAlpha = a;
+      ctx.fillStyle = col ? `rgb(${col})` : FG_CSS;
+      ctx.beginPath();
+      ctx.arc(sx, sy, s * 0.565, 0, 6.2832);
+      ctx.fill();
+    });
     ctx.globalAlpha = 1;
 
     if (beacon) {
@@ -259,17 +295,17 @@ async function terrain(canvas) {
     last = now;
     T += dt;
     draw(dt);
-    // found and settled: stop for good
-    frame = visible && T < done ? requestAnimationFrame(tick) : 0;
+    frame = visible ? requestAnimationFrame(tick) : 0;
   }
 
   function run() {
-    if (!frame && visible && T < done) { last = 0; frame = requestAnimationFrame(tick); }
+    if (!frame && visible && N) { last = 0; frame = requestAnimationFrame(tick); }
   }
 
   function begin() {
     plan();
-    T = reduceMotion ? done : 0;   // reduced motion: show the finished search, still
+    // reduced motion: show the finished search, centred, still
+    T = reduceMotion && N ? events[events.length - 1].t + PAN_AT + PAN : 0;
     snap = true;
     draw(0);
     if (!reduceMotion) run();

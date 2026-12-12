@@ -4,7 +4,7 @@ The source of [austinkurpuis.com](https://austinkurpuis.com/): one static page, 
 
 - `public/index.html`: the page
 - `public/assets/site.css`, `public/assets/site.js`: styles, the hero's terrain, and rows that slide in on scroll
-- `public/assets/moon.bin`: the hero's ground, a patch of the Moon's equator east of Tranquility Base (128×160 heights, 8-bit). Each dot is one cell of a search space, and a simulated quantum computer finds the lowest with Dürr–Høyer minimum finding (Grover's algorithm with a falling threshold, drawn as water). Rebuild it from NASA's LOLA elevation map with `uv run --no-project --with numpy python scripts/moon.py`
+- `public/assets/moon.bin`: the hero's ground, a patch of the Moon's equator east of Tranquility Base (128×160 heights, 8-bit). Each dot is one cell of a search space, and a simulated quantum computer finds the lowest with Dürr–Høyer minimum finding (Grover's algorithm with a falling threshold, drawn as water), then the camera pans to the minimum and slowly circles it. Rebuild it from NASA's LOLA elevation map with `uv run --no-project --with numpy python scripts/moon.py`
 - `public/projects/`: notable projects, then smaller ones
 - `public/speaking/`: redirect from the old site's URL to `/#talks`
 - `public/assets/brand/`, `public/favicon.*`, `public/apple-touch-icon.png`: copied from `logos/`. In `ak-logo.svg` the K's mask is flattened into plain shapes (cut-outs painted in the background colour), because Safari on iOS renders masked SVG in an `<img>` blurry
