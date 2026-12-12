@@ -247,7 +247,7 @@ async function terrain(canvas) {
       const fade = Math.min(1, (1 - depth) * 3) * (0.35 + 0.65 * Math.min(1, depth * 2.2));
       const size = Math.max(0.9, 3 / Math.sqrt(z)) * dot;
       const v = height(r, i);
-      let ripple = 0;
+      let ripple = 0, isMin = false;
       for (const p of live) {
         const d = Math.hypot((r - p.r) * ROW_STEP, (i - p.i) * STEP);
         if (p.wide) {
@@ -285,11 +285,12 @@ async function terrain(canvas) {
           a += ((0.55 + 0.15 * g) * Math.max(fade, 0.85) - a) * wet;
           s += (Math.max(1.5 * dot, size * (1.4 + 0.35 * g)) - s) * wet;
         }
-        if (foundK > 0 && idx === S.found.y) beacon = [sx, sy, size];
+        isMin = foundK > 0 && idx === S.found.y;
       }
       if (foundK > 0 && !(idx >= 0 && idx === S.found.y)) a *= 1 - 0.3 * foundK;   // the minimum stays as it was
       a = Math.min(1, a + lift * 0.6 * Math.max(fade, 0.4));
       s *= 1 + lift * 0.5;
+      if (isMin) { beacon = [sx, sy, s]; return; }   // drawn last, on top
       if (a <= 0.01) return;
       ctx.globalAlpha = a;
       ctx.fillStyle = col ? `rgb(${col})` : FG_CSS;
@@ -300,14 +301,20 @@ async function terrain(canvas) {
     ctx.globalAlpha = 1;
 
     if (beacon) {
-      // the minimum keeps its own dot; a light blue ring settles in around it
+      // the minimum: a dark dot, a little larger than the rest, with a light blue border
       const [bx, by, bs] = beacon;
-      const R = Math.max(7 * dot, bs * 2.6) * (1 + 0.6 * (1 - foundK));
-      ctx.globalAlpha = 0.9 * foundK;
-      ctx.strokeStyle = "rgb(143,203,255)";
-      ctx.lineWidth = Math.max(1, 1.1 * dot);
+      const lw = Math.max(1, 1.2 * dot);
+      const r = Math.max(bs * 0.565, (bs * 0.565 + 2 * dot) * foundK);
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = "rgb(13,17,23)";
       ctx.beginPath();
-      ctx.arc(bx, by, R, 0, 6.2832);
+      ctx.arc(bx, by, r, 0, 6.2832);
+      ctx.fill();
+      ctx.globalAlpha = 0.95 * foundK;
+      ctx.strokeStyle = "rgb(143,203,255)";
+      ctx.lineWidth = lw;
+      ctx.beginPath();
+      ctx.arc(bx, by, r + lw / 2, 0, 6.2832);
       ctx.stroke();
       ctx.globalAlpha = 1;
     }
