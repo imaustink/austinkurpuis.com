@@ -13,6 +13,7 @@
   --faint: #566273;
   --line: rgba(230, 237, 243, 0.12);
   --accent: #58b7ff;
+  --accent-rgb: 88, 183, 255;
   --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
 
   --pad: clamp(1.25rem, 4vw, 3.5rem);
