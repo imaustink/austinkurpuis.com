@@ -8,6 +8,7 @@
 # viewer (row 0 is nearest), columns step in latitude across the view. The
 # values are local relief (craters and ridges, not the large maria), scaled so
 # 0..255 covers the 0.5th..99.5th percentile of the whole equatorial loop.
+# Lone one-cell pits and peaks are clamped to their neighbours.
 #
 #   uv run --no-project --with numpy python scripts/moon.py
 
@@ -44,6 +45,17 @@ def box_blur(a, k):
     return a
 
 
+def despike(a, tol):
+    # single-cell pits and peaks (lone bad samples): clamp each cell to within
+    # tol of its eight neighbours. The search finds the lowest cell, and on a
+    # lone pit its marker would sit on a dot hanging below the surface.
+    # Edges reflect, as the page mirrors the patch.
+    p = np.pad(a, 1, mode="reflect")
+    nb = np.stack([p[1 + dr: 1 + dr + a.shape[0], 1 + di: 1 + di + a.shape[1]]
+                   for dr in (-1, 0, 1) for di in (-1, 0, 1) if dr or di])
+    return np.clip(a, nb.min(0) - tol, nb.max(0) + tol)
+
+
 def main():
     moon = fetch().T                                   # longitude x latitude
     moon = np.roll(moon, -int(23.473 * 16), axis=0)    # start at Tranquility Base
@@ -52,7 +64,7 @@ def main():
     moon = moon[:r, :c].reshape(r // 2, 2, c // 2, 2).mean(axis=(1, 3))   # 2x2 average
     lo, hi = np.percentile(moon, [0.5, 99.5])
     moon = np.clip((moon - lo) / (hi - lo), 0, 1)
-    patch = moon[260:260 + ROWS, :COLS]
+    patch = despike(moon[260:260 + ROWS, :COLS], 0.06)
     OUT.write_bytes(np.round(patch * 255).astype(np.uint8).tobytes())
     print(f"wrote {OUT} ({ROWS}x{COLS}, {OUT.stat().st_size} bytes)", file=sys.stderr)
 
