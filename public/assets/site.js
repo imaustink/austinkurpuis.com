@@ -19,6 +19,10 @@ function terrain(canvas) {
   const ACCENT = css.getPropertyValue("--accent-rgb").split(",").map(Number);
 
   let w = 0, h = 0, dpr = 1, f = 1, horizon = 0;
+  // the terrain thins out behind anything marked .hero__clear (the logo),
+  // so the code in the A stays readable
+  const clearEls = [...canvas.parentElement.querySelectorAll(".hero__clear")];
+  let clear = [];
   const target = { x: 0, z: 6 };
   const lift = { x: 0, z: 6, s: 0 };
   let active = false, t = 0, last = 0, frame = 0, visible = true;
@@ -32,6 +36,10 @@ function terrain(canvas) {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     f = Math.max(w, h * 1.4) * 0.62;
     horizon = h * 0.3;
+    clear = clearEls.map((el) => {
+      const b = el.getBoundingClientRect(), pad = 0;
+      return [b.left - r.left - pad, b.top - r.top - pad, b.right - r.left + pad, b.bottom - r.top + pad];
+    });
     draw();
   }
 
@@ -68,7 +76,12 @@ function terrain(canvas) {
           glow = Math.exp(-(dx * dx + dz * dz) * 0.3) * lift.s;
         }
         const size = Math.max(0.9, 3 / Math.sqrt(z)) + glow * 1.6;
-        const a = Math.min(1, (0.42 + y * 1.1) * fade + glow);
+        let a = Math.min(1, (0.42 + y * 1.1) * fade + glow);
+        for (const [x0, y0, x1, y1] of clear) {
+          const ex = Math.max(x0 - sx, 0, sx - x1), ey = Math.max(y0 - sy, 0, sy - y1);
+          const k = Math.min(1, Math.hypot(ex, ey) / 70);   // soft 70px edge
+          a *= 0.1 + 0.9 * k * k;
+        }
         if (a <= 0.01) continue;
         const k = Math.min(1, glow * 1.6);
         const r = FG[0] + (ACCENT[0] - FG[0]) * k, g = FG[1] + (ACCENT[1] - FG[1]) * k,

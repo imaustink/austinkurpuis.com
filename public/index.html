@@ -41,10 +41,10 @@
   <section class="hero" aria-label="Introduction">
     <canvas class="hero__field" aria-hidden="true"></canvas>
     <div class="hero__inner">
-      <h1 class="hero__name">
-        <span>Austin</span>
-        <span>Kurpuis</span>
-      </h1>
+      <div class="hero__id">
+        <img class="hero__logo hero__clear" src="/assets/brand/ak-logo.svg" alt="" width="712" height="424" fetchpriority="high">
+        <h1 class="hero__sub"><span>Austin</span> <span>Kurpuis</span></h1>
+      </div>
       <div class="hero__about">
         <p>Software engineer and consultant at <a href="https://www.bitovi.com/">Bitovi</a>. I build developer tools, backends and infrastructure, and run Kubernetes at home for fun.</p>
         <p class="hero__elsewhere">
@@ -135,14 +135,6 @@
       <h2 id="contact-title">Say hello</h2>
       <p class="contact__mail"><a href="mailto:a@kurpuis.com">a@kurpuis.com</a></p>
       <p class="contact__more">For Bitovi work, <a href="mailto:austin@bitovi.com">austin@bitovi.com</a>. Also elsewhere as <a href="https://github.com/imaustink">imaustink</a>. Recipes I cook live at <a href="https://recipes.kurpuis.com">recipes.kurpuis.com</a>.</p>
-
-      <figure class="colophon">
-        <img src="/assets/brand/ak-logo.svg" alt="The AK logo: an A made of Go code and a K drawn as a circuit board" width="712" height="424" loading="lazy" decoding="async">
-        <figcaption>
-          <p>The A is one Go method, read left to right: <code>func (a *Austin) Reconcile(ctx, req)</code>. It logs &ldquo;building&rdquo;, calls <code>a.Build(ctx)</code>, and asks to be requeued.</p>
-          <p>The K is an ESP32 with four buses for limbs: SPI out to a radio and its antenna, I2C to an EEPROM and a probe header, a strip of two LEDs, and USB with a serial bridge and a regulator.</p>
-        </figcaption>
-      </figure>
     </section>
   </main>
 

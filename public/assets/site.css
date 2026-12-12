@@ -176,6 +176,24 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 }
 .hero__name span:first-child { font-weight: 200; letter-spacing: -0.055em; }
 
+/* home: the full logo, with the name spelled out under it */
+.hero__id { display: grid; gap: clamp(1rem, 2.5vw, 2rem); justify-items: start; }
+.hero__logo {
+  display: block;
+  width: min(48rem, 58vw);
+  max-height: 58svh;
+  height: auto;
+  object-fit: contain;
+  object-position: left bottom;
+}
+.hero__sub {
+  font-size: clamp(1.6rem, 3.4vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+.hero__sub span:first-child { font-weight: 200; }
+
 .hero__about { color: var(--dim); max-width: 34ch; align-self: flex-end; }
 .hero__about > p:first-child { color: var(--fg); }
 
@@ -183,8 +201,11 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 
 /* entrance: the name sets in once, then nothing moves on its own */
 @media (prefers-reduced-motion: no-preference) {
-  .hero__name span { animation: rise 900ms var(--ease) both; }
-  .hero__name span:last-child { animation-delay: 90ms; }
+  .hero__name span,
+  .hero__logo,
+  .hero__sub { animation: rise 900ms var(--ease) both; }
+  .hero__name span:last-child,
+  .hero__sub { animation-delay: 120ms; }
   .hero__about { animation: fade 900ms 350ms var(--ease) both; }
 
   @keyframes rise { from { opacity: 0; transform: translateY(0.2em); } }
@@ -376,24 +397,6 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 
 .contact__more { margin-top: clamp(1.5rem, 3vw, 2.5rem); color: var(--dim); max-width: 56ch; }
 
-/* the logo, with what it's made of */
-.colophon {
-  margin: clamp(5rem, 10vw, 8rem) 0 0;
-  padding-top: clamp(2.5rem, 5vw, 4rem);
-  border-top: 1px solid var(--line);
-  display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: clamp(2rem, 5vw, 5rem);
-  align-items: end;
-}
-.colophon img { display: block; width: 100%; height: auto; max-width: 44rem; }
-.colophon figcaption { display: grid; gap: 1rem; color: var(--dim); max-width: 44ch; font-size: 0.92em; }
-.colophon code {
-  font-family: var(--mono);
-  font-size: 0.9em;
-  color: var(--fg);
-  overflow-wrap: anywhere;
-}
 
 /* ---- Reveal (site.js adds .reveal, then .in once seen) --------------- */
 
@@ -423,11 +426,11 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 @media (max-width: 52rem) {
   .hero__inner { flex-direction: column; }
   .hero__name { font-size: 18.5vw; }
+  .hero__logo { width: 100%; }
   .hero__about { align-self: flex-start; }
   .row,
   .feature { grid-template-columns: 1fr; }
   .row__links,
   .row__meta { justify-content: flex-start; margin-top: 0.25rem; }
   .feature__side { grid-auto-flow: column; justify-content: start; gap: 1.1rem; }
-  .colophon { grid-template-columns: 1fr; }
 }
