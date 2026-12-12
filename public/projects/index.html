@@ -48,11 +48,11 @@
         <li class="feature">
           <h3><a href="https://github.com/imaustink/ferry">ferry</a></h3>
           <div class="feature__body">
-            <p class="feature__lede">Kubernetes on a Mac where the pod is the virtual machine.</p>
-            <p>Each pod boots as its own VM in about a third of a second, and the control plane runs as native macOS processes. There&#x27;s no Linux VM to size up front and nothing idling between sessions.</p>
+            <p class="feature__lede">Kubernetes on a Mac, faster and leaner than a Linux VM running Docker.</p>
+            <p>etcd, the API server, the scheduler and the kubelet run as native macOS processes, and workloads run on Apple&#x27;s Virtualization framework directly, as a VM per pod or as containers on shared machines. On the same Mac a cluster is usable in about 12 seconds and idles at about 430 MiB, against 26 seconds and 4 GiB for kind. It&#x27;s working toward production grade.</p>
           </div>
           <p class="feature__side">
-            <span class="feature__lang">Swift, Go</span>
+            <span class="feature__lang">Go</span>
             <a href="https://github.com/imaustink/ferry">GitHub</a>
           </p>
         </li>
