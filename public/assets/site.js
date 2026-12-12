@@ -14,8 +14,8 @@ const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 // measure, and lower the water whenever the result is lower. The run is
 // planned up front from the exact probabilities, then played back: dots under
 // the water are blue, brighter the more likely they are to be measured.
-// When the minimum is found it glows and a wave crosses the plane; then the
-// camera pans to put it at the centre and slowly circles it.
+// The camera circles the field the whole time. When the minimum is found it
+// glows, a wave crosses the plane, and the circle's centre glides to it.
 
 const MOON = { url: "/assets/moon.bin", rows: 128, cols: 160 };
 
@@ -28,8 +28,9 @@ async function terrain(canvas) {
   const AMP = 0.5;            // height of the relief, world units
   // pacing: every step takes at most a second
   const ITER = 0.2, BATCH = 1, DROP = 1, MISS = 0.6, DRAIN = 0.8;
-  // after the minimum is found: wait, pan to it, then circle it
-  const PAN_AT = 1.2, PAN = 3.5, RAMP = 4, ORBIT = (2 * Math.PI) / 120;   // one lap in two minutes
+  // the camera circles the search field from the start, one lap every 100 s;
+  // once the minimum is found, the circle's centre moves to it
+  const PAN_AT = 1.2, PAN = 3.5, RAMP = 4, ORBIT = (2 * Math.PI) / 100;
   const TAU_WET = 0.3, TAU_GLOW = 0.25;   // seconds for a dot's colour to settle
   // colours come from the stylesheet. Safari can run this before the
   // stylesheet applies, when the variables read as empty (and every dot would
@@ -57,9 +58,9 @@ async function terrain(canvas) {
   };
   const height = (r, i) => grid[mirror(r, MOON.rows) * MOON.cols + mirror(i + MOON.cols / 2, MOON.cols)];
 
-  const R1 = Math.floor(FAR / ROW_STEP);
-  let w = 0, h = 0, f = 1, horizon = 0, stride = 1, dot = 1, iMax = 0;
-  let N = 0, cellR, cellI, idxOf, idxReach = 0, vals, shownWet, shownGlow;
+  let w = 0, h = 0, f = 1, horizon = 0, stride = 1, dot = 1;
+  let dist = 6, field = 4;   // camera's distance from the centre it circles; the search field's radius
+  let N = 0, cellR, cellI, idxOf, idxRow0 = 0, idxRows = 0, idxReach = 0, vals, shownWet, shownGlow;
   let events, ripples, drains, T = 0, snap = true;
   let last = 0, frame = 0, visible = true, replan = 0;
 
@@ -76,28 +77,28 @@ async function terrain(canvas) {
     horizon = w < 832 ? h - 150 : h * 0.62;   // phones: a strip of ground under the content
     stride = Math.min(w, h) < 600 ? 2 : 1;      // small screens: every other row and column
     dot = stride > 1 ? 0.75 : 1;
-    iMax = Math.ceil(((w / 2 + 24) * FAR) / f / STEP) + 1;
+    // place the circle: its centre about half-way down the band of ground, and
+    // the field around it small enough to stay on screen from every side
+    const half = (w / 2 + 24) / f;
+    const nearest = (CAM_H * f) / (h - horizon) * 1.05;   // closest depth whose ground is on screen
+    dist = Math.max(Math.min(11, (CAM_H * f) / (0.5 * (h - horizon))), nearest + 4);
+    field = Math.max(1, Math.min(4.5, dist - nearest, 1.1 * half * dist, FAR - 0.5 - dist));
     return changed;
   }
 
   // ---- the camera: a point on the plane (x across, z away) and a heading
-  const HOME = { x: 0, z: 0, yaw: 0 };
-
+  // the camera circles a centre at distance `dist`, starting from the origin
+  // looking straight ahead; the centre moves to the minimum once it's found
   function camera() {
     const fin = events && events.length ? events[events.length - 1] : null;
-    if (!fin || fin.kind !== "found" || T < fin.t + PAN_AT) return HOME;
-    const px = cellI[fin.y] * STEP, pz = cellR[fin.y] * ROW_STEP;
-    // far enough back that the minimum sits mid-way down the band of ground
-    const drop = CAM_H - vals[fin.y] * AMP;
-    const dist = Math.min(11, Math.max(4, (drop * f) / (0.5 * (h - horizon))));
-    const u = ease((T - fin.t - PAN_AT) / PAN);
-    const tau = Math.max(0, T - fin.t - PAN_AT - PAN);
-    const yaw = ORBIT * (tau < RAMP ? (tau * tau) / (2 * RAMP) : tau - RAMP / 2);   // eases in
-    return {
-      x: (px - dist * Math.sin(yaw)) * u,
-      z: (pz - dist * Math.cos(yaw)) * u,
-      yaw,
-    };
+    let cx = 0, cz = dist;
+    if (fin && fin.kind === "found") {
+      const u = ease((T - fin.t - PAN_AT) / PAN);
+      cx += (cellI[fin.y] * STEP - cx) * u;
+      cz += (cellR[fin.y] * ROW_STEP - cz) * u;
+    }
+    const yaw = ORBIT * (T < RAMP ? (T * T) / (2 * RAMP) : T - RAMP / 2);   // eases in
+    return { x: cx - dist * Math.sin(yaw), z: cz - dist * Math.cos(yaw), yaw };
   }
 
   // call fn(r, i, xc, zc) for every grid dot the camera sees, xc and zc in camera space
@@ -126,16 +127,23 @@ async function terrain(canvas) {
     }
   }
 
-  // ---- the search space: every dot this screen shows from the starting view
+  // ---- the search space: every dot within `field` of the circle's centre
   function space() {
-    const rs = [], is = [], width = 2 * iMax + 1;
-    idxReach = iMax;
-    idxOf = new Int32Array((R1 + 1) * width).fill(-1);
-    visit(HOME, (r, i, xc, zc) => {
-      if (horizon + ((CAM_H - height(r, i) * AMP) / zc) * f > h + 4) return;
-      idxOf[r * width + i + iMax] = rs.length;
-      rs.push(r); is.push(i);
-    });
+    const rs = [], is = [];
+    idxRow0 = Math.floor((dist - field) / ROW_STEP);
+    idxRows = Math.ceil((dist + field) / ROW_STEP) - idxRow0 + 1;
+    idxReach = Math.ceil(field / STEP);
+    const width = 2 * idxReach + 1;
+    idxOf = new Int32Array(idxRows * width).fill(-1);
+    for (let r = idxRow0; r < idxRow0 + idxRows; r++) {
+      if (stride > 1 && r & 1) continue;
+      for (let i = -idxReach; i <= idxReach; i++) {
+        if (stride > 1 && i & 1) continue;
+        if (Math.hypot(i * STEP, r * ROW_STEP - dist) > field) continue;
+        idxOf[(r - idxRow0) * width + i + idxReach] = rs.length;
+        rs.push(r); is.push(i);
+      }
+    }
     cellR = Int32Array.from(rs); cellI = Int32Array.from(is);
     N = rs.length;
     vals = Float32Array.from(rs, (r, k) => height(r, is[k]));
@@ -248,7 +256,8 @@ async function terrain(canvas) {
       let s = size * (0.7 + 0.7 * k), col = null;
       const lift = Math.min(1, Math.abs(ripple) * 10);
 
-      const idx = r < 0 || r > R1 || i < -idxReach || i > idxReach ? -1 : idxOf[r * width + i + idxReach];
+      const ri = r - idxRow0;
+      const idx = ri < 0 || ri >= idxRows || i < -idxReach || i > idxReach ? -1 : idxOf[ri * width + i + idxReach];
       if (idx >= 0) {
         // under the water means strictly lower than the threshold (the oracle's
         // test), plus the cell that sets it; cells that only tie with it stay dry
