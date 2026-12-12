@@ -27,7 +27,8 @@ async function terrain(canvas) {
   const CAM_H = 1.25;         // camera height above the plane
   const AMP = 0.5;            // height of the relief, world units
   // pacing: every step takes at most a second
-  const ITER = 0.2, BATCH = 1, DROP = 1, MISS = 0.6, DRAIN = 0.8;
+  // a miss is quick (MISS_BATCH of amplification, then MISS); a hit takes its time
+  const ITER = 0.2, BATCH = 1, MISS_BATCH = 0.4, DROP = 1, MISS = 0.2, DRAIN = 0.8;
   // the camera circles the search field from the start, one lap every 100 s;
   // once the minimum is found, the circle's centre moves to it
   const PAN_AT = 1.2, RAMP = 4, ORBIT = (2 * Math.PI) / 100;
@@ -178,11 +179,11 @@ async function terrain(canvas) {
       if (M === 0) break;                                     // y is a minimum
       const k = Math.floor(Math.random() * m);
       const theta = Math.asin(Math.sqrt(M / N));
-      const dur = Math.min(Math.max(1, k) * ITER, BATCH);
       const a = Math.sin((2 * k + 1) * theta) ** 2;           // chance the measurement lands lower
+      const lower = Math.random() < a;
+      const dur = Math.min(Math.max(1, k) * ITER, lower ? BATCH : MISS_BATCH);
       events.push({ t, kind: "grover", y, k, M, theta, dur });
       t += dur; oracle += k;
-      const lower = Math.random() < a;
       let x = 0, n = Math.floor(Math.random() * (lower ? M : N - M));
       for (let i = 0; i < N; i++) if ((vals[i] < vals[y]) === lower && n-- === 0) { x = i; break; }
       events.push({ t, kind: "measure", y, x, M, a, lower });
