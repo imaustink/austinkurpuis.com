@@ -14,9 +14,9 @@ function terrain(canvas) {
   const SPAN = 9;            // world units across
   const NEAR = 1.2, FAR = 14;
   const CAM_H = 1.25;        // camera height above the plane
-  const FG = [242, 242, 240];
-  const ACCENT = getComputedStyle(document.documentElement)
-    .getPropertyValue("--accent-rgb").split(",").map(Number);
+  const css = getComputedStyle(document.documentElement);
+  const FG = css.getPropertyValue("--fg-rgb").split(",").map(Number);
+  const ACCENT = css.getPropertyValue("--accent-rgb").split(",").map(Number);
 
   let w = 0, h = 0, dpr = 1, f = 1, horizon = 0;
   const target = { x: 0, z: 6 };

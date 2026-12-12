@@ -11,11 +11,18 @@
   <meta property="og:title" content="Austin Kurpuis">
   <meta property="og:description" content="Software engineer and consultant at Bitovi. Projects, talks and articles.">
   <meta property="og:url" content="https://austinkurpuis.com/">
-  <meta name="theme-color" content="#0a0a0b">
+  <meta property="og:image" content="https://austinkurpuis.com/assets/brand/og.png">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="667">
+  <meta property="og:image:alt" content="The AK logo: an A made of Go code and a K drawn as a circuit board">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0d1117">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@100..800&family=Martian+Mono:wght@300..500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@100..800&family=JetBrains+Mono:wght@400..800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/site.css">
   <script src="/assets/site.js" defer></script>
 </head>
@@ -23,7 +30,7 @@
   <a class="skip" href="#projects">Skip to projects</a>
 
   <header class="bar">
-    <a class="bar__name" href="/" aria-label="Austin Kurpuis, home">AK</a>
+    <a class="bar__name" href="/" aria-label="Austin Kurpuis, home"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><path d="M24 12 V33 L37 46 M24 88 V67 L37 54 M56 39 L83 12 M56 61 L83 88" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path class="mark__chip" d="M47 30 L67 50 L47 70 L27 50 Z" stroke-width="3" stroke-linejoin="round"/></svg></a>
     <nav class="bar__nav" aria-label="Primary">
       <a href="/projects/">Projects</a>
       <a href="#talks">Talks</a>
@@ -128,6 +135,14 @@
       <h2 id="contact-title">Say hello</h2>
       <p class="contact__mail"><a href="mailto:a@kurpuis.com">a@kurpuis.com</a></p>
       <p class="contact__more">For Bitovi work, <a href="mailto:austin@bitovi.com">austin@bitovi.com</a>. Also elsewhere as <a href="https://github.com/imaustink">imaustink</a>. Recipes I cook live at <a href="https://recipes.kurpuis.com">recipes.kurpuis.com</a>.</p>
+
+      <figure class="colophon">
+        <img src="/assets/brand/ak-logo.svg" alt="The AK logo: an A made of Go code and a K drawn as a circuit board" width="712" height="424" loading="lazy" decoding="async">
+        <figcaption>
+          <p>The A is one Go method, read left to right: <code>func (a *Austin) Reconcile(ctx, req)</code>. It logs &ldquo;building&rdquo;, calls <code>a.Build(ctx)</code>, and asks to be requeued.</p>
+          <p>The K is an ESP32 with four buses for limbs: SPI out to a radio and its antenna, I2C to an EEPROM and a probe header, a strip of two LEDs, and USB with a serial bridge and a regulator.</p>
+        </figcaption>
+      </figure>
     </section>
   </main>
 

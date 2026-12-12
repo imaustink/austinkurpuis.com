@@ -6,6 +6,8 @@ The source of [austinkurpuis.com](https://austinkurpuis.com/): one static page, 
 - `public/assets/site.css`, `public/assets/site.js`: styles, the hero's dot terrain, and rows that slide in on scroll
 - `public/projects/`: notable projects, then smaller ones
 - `public/speaking/`: redirect from the old site's URL to `/#talks`
+- `public/assets/brand/`, `public/favicon.*`, `public/apple-touch-icon.png`: copied from `logos/`
+- `logos/`: the AK logo and icon package, with its colour guide in `logos/README.txt`. The site's palette comes from it
 - `public/CNAME`: the custom domain. It ships with every deploy; without it GitHub Pages drops the domain
 
 ## Develop

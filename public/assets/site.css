@@ -1,17 +1,20 @@
 /* austinkurpuis.com
-   Sora on near-black, white and greys, and one signal colour that only
-   appears where something answers you: the terrain under the pointer, a row
-   being hovered, a link. Hairlines, not boxes. */
+   The AK logo's ice palette (logos/README.txt): off-white on #0D1117, and the
+   logo's keyword blue as the one signal colour. Blue appears only where
+   something answers you: the terrain under the pointer, a hovered row, a
+   link. Sora for words, JetBrains Mono (the logo's code face) for data.
+   Hairlines, not boxes. */
 
 :root {
-  --bg: #0a0a0b;
-  --fg: #f2f2f0;
-  --dim: #8e8e8a;
-  --faint: #54544f;
-  --line: rgba(242, 242, 240, 0.12);
-  --accent: #4d7cff;
-  --accent-rgb: 77, 124, 255;
-  --mono: "Martian Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --bg: #0d1117;
+  --fg: #e6edf3;
+  --fg-rgb: 230, 237, 243;
+  --dim: #8b98a9;
+  --faint: #566273;
+  --line: rgba(230, 237, 243, 0.12);
+  --accent: #58b7ff;
+  --accent-rgb: 88, 183, 255;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
 
   --pad: clamp(1.25rem, 4vw, 3.5rem);
   --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
@@ -118,13 +121,16 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
   z-index: 20;
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
+  align-items: center;
   padding: calc(var(--pad) * 0.6) var(--pad);
 }
 
 .bar a { text-decoration: none; }
 
-.bar__name { font-weight: 600; }
+.bar__name { display: block; line-height: 0; }
+.mark { width: 1.9rem; height: 1.9rem; color: var(--fg); }
+.mark__chip { fill: var(--accent); stroke: var(--accent); transition: transform 500ms var(--ease); transform-origin: 47px 50px; }
+.bar__name:hover .mark__chip { transform: rotate(90deg); }
 
 .bar__nav { display: flex; gap: clamp(1rem, 3vw, 2.25rem); color: var(--fg); }
 .bar__nav a { opacity: 0.6; transition: opacity 160ms var(--ease); }
@@ -360,8 +366,8 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 .contact__mail {
   margin-top: clamp(1.5rem, 3vw, 2.5rem);
   font-size: clamp(1.75rem, 7vw, 7.5rem);
-  font-weight: 300;
-  letter-spacing: -0.045em;
+  font-weight: 700;
+  letter-spacing: -0.04em;
   line-height: 1.05;
   overflow-wrap: anywhere;
 }
@@ -369,6 +375,25 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 .contact__mail a:hover { color: var(--accent); }
 
 .contact__more { margin-top: clamp(1.5rem, 3vw, 2.5rem); color: var(--dim); max-width: 56ch; }
+
+/* the logo, with what it's made of */
+.colophon {
+  margin: clamp(5rem, 10vw, 8rem) 0 0;
+  padding-top: clamp(2.5rem, 5vw, 4rem);
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: end;
+}
+.colophon img { display: block; width: 100%; height: auto; max-width: 44rem; }
+.colophon figcaption { display: grid; gap: 1rem; color: var(--dim); max-width: 44ch; font-size: 0.92em; }
+.colophon code {
+  font-family: var(--mono);
+  font-size: 0.9em;
+  color: var(--fg);
+  overflow-wrap: anywhere;
+}
 
 /* ---- Reveal (site.js adds .reveal, then .in once seen) --------------- */
 
@@ -404,4 +429,5 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
   .row__links,
   .row__meta { justify-content: flex-start; margin-top: 0.25rem; }
   .feature__side { grid-auto-flow: column; justify-content: start; gap: 1.1rem; }
+  .colophon { grid-template-columns: 1fr; }
 }
