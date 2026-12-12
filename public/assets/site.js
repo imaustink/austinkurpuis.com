@@ -60,7 +60,12 @@ async function terrain(canvas) {
     n = ((n % period) + period) % period;
     return n >= size ? period - 1 - n : n;
   };
-  const height = (r, i) => grid[mirror(r, MOON.rows) * MOON.cols + mirror(i + MOON.cols / 2, MOON.cols)];
+  // each load searches a different spot: a random point of the patch, kept
+  // clear of its edges so the field never straddles a mirror line
+  const spotR = 38 + Math.floor(Math.random() * (MOON.rows - 76));
+  const spotI = 42 + Math.floor(Math.random() * (MOON.cols - 84));
+  let offR = 0, offI = 0;   // set in space(): moves the spot under the field's centre
+  const height = (r, i) => grid[mirror(r + offR, MOON.rows) * MOON.cols + mirror(i + offI, MOON.cols)];
 
   let w = 0, h = 0, f = 1, horizon = 0, stride = 1, dot = 1;
   let dist = 6, field = 4;   // camera's distance from the centre it circles; the search field's radius
@@ -135,6 +140,8 @@ async function terrain(canvas) {
   // ---- the search space: every dot within `field` of the circle's centre
   function space() {
     const rs = [], is = [];
+    offR = spotR - Math.round(dist / ROW_STEP);
+    offI = spotI;
     idxRow0 = Math.floor((dist - field) / ROW_STEP);
     idxRows = Math.ceil((dist + field) / ROW_STEP) - idxRow0 + 1;
     idxReach = Math.ceil(field / STEP);
