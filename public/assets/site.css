@@ -190,6 +190,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
   font-weight: 300;
   line-height: 1.45;
   letter-spacing: -0.015em;
+  text-wrap: pretty;
 }
 
 .hero__actions {
