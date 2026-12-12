@@ -31,7 +31,7 @@ function terrain(canvas) {
     canvas.height = Math.round(h * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     f = Math.max(w, h * 1.4) * 0.62;
-    horizon = h * 0.3;
+    horizon = w < 832 ? h - 150 : h * 0.62;   // phones: a strip of ground under the content
     draw();
   }
 

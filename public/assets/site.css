@@ -90,7 +90,6 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
    rather than prose (nav, numbers, languages, durations, addresses). */
 
 .bar,
-.hero__elsewhere,
 .section__note,
 .row__title::before,
 .feature h3::before,
@@ -106,7 +105,6 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 }
 
 .bar,
-.hero__elsewhere,
 .section__note,
 .more { font-size: 0.85em; }
 .row__links,
@@ -140,13 +138,15 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 .bar__nav a:hover,
 .bar__nav a[aria-current="page"] { opacity: 1; }
 
-/* ---- Hero ------------------------------------------------------------- */
+/* ---- Hero -------------------------------------------------------------
+   One group, centred in the first screen: the logo on the left, the intro
+   beside it on a shared baseline, the terrain behind both. */
 
 .hero {
   position: relative;
-  min-height: 100svh;
-  display: flex;
-  align-items: flex-end;
+  min-height: clamp(36rem, 100svh, 60rem);
+  display: grid;
+  align-items: center;
   overflow: hidden;
   border-bottom: 1px solid var(--line);
 }
@@ -161,10 +161,11 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 .hero__inner {
   position: relative;
   width: 100%;
-  padding: 0 var(--pad) calc(var(--pad) * 1.25);
-  display: flex;
-  flex-direction: column-reverse;
-  gap: clamp(2rem, 6vh, 4rem);
+  padding: clamp(6rem, 12vh, 8rem) var(--pad) clamp(3rem, 8vh, 5rem);
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: end;
+  gap: clamp(2rem, 5vw, 5rem);
   pointer-events: none;
 }
 .hero__inner a { pointer-events: auto; }
@@ -181,26 +182,45 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 
 /* home: the full logo is the page's heading */
 .hero__id { line-height: 0; }
-.hero__logo {
-  display: block;
-  width: min(48rem, 58vw);
-  max-height: 62svh;
-  height: auto;
-  object-fit: contain;
-  object-position: left bottom;
+.hero__logo { display: block; width: 100%; max-width: 46rem; height: auto; }
+
+.hero__about { display: grid; gap: clamp(1.5rem, 3vh, 2.25rem); max-width: 30rem; padding-bottom: 0.4rem; }
+.hero__lede {
+  font-size: clamp(1.15rem, 0.9rem + 0.8vw, 1.6rem);
+  font-weight: 300;
+  line-height: 1.45;
+  letter-spacing: -0.015em;
 }
 
-.hero__about { color: var(--dim); max-width: 34ch; align-self: flex-end; }
-.hero__about > p:first-child { color: var(--fg); }
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.75rem 1.25rem;
+  font-family: var(--mono);
+  font-size: 0.85em;
+  color: var(--dim);
+}
+.hero__cta {
+  color: var(--bg);
+  background: var(--accent);
+  padding: 0.55em 1em;
+  border-radius: 2px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background 160ms var(--ease);
+}
+.hero__cta:hover { color: var(--bg); background: var(--fg); }
 
-.hero__elsewhere { display: flex; gap: 1.25rem; margin-top: 1.25rem; }
+/* 404 */
+.hero__inner:has(.hero__name) { grid-template-columns: 1fr; }
 
-/* entrance: the name sets in once, then nothing moves on its own */
+/* entrance: the logo sets in once, then nothing moves on its own */
 @media (prefers-reduced-motion: no-preference) {
   .hero__name span,
   .hero__logo { animation: rise 900ms var(--ease) both; }
   .hero__name span:last-child { animation-delay: 90ms; }
-  .hero__about { animation: fade 900ms 350ms var(--ease) both; }
+  .hero__about { animation: fade 900ms 300ms var(--ease) both; }
 
   @keyframes rise { from { opacity: 0; transform: translateY(0.2em); } }
   @keyframes fade { from { opacity: 0; } }
@@ -225,7 +245,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 /* ---- Sections --------------------------------------------------------- */
 
 .section {
-  padding: clamp(5rem, 12vw, 10rem) var(--pad) 0;
+  padding: clamp(4rem, 8vw, 7rem) var(--pad) 0;
 }
 
 .section__head {
@@ -418,10 +438,9 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 /* ---- Small screens ---------------------------------------------------- */
 
 @media (max-width: 52rem) {
-  .hero__inner { flex-direction: column; }
+  .hero { min-height: 0; }
+  .hero__inner { grid-template-columns: 1fr; padding-top: 6rem; padding-bottom: 10rem; }
   .hero__name { font-size: 18.5vw; }
-  .hero__logo { width: 100%; }
-  .hero__about { align-self: flex-start; }
   .row,
   .feature { grid-template-columns: 1fr; }
   .row__links,
