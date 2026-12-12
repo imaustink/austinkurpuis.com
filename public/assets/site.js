@@ -276,7 +276,7 @@ async function terrain(canvas) {
           a += ((0.55 + 0.15 * g) * Math.max(fade, 0.85) - a) * wet;
           s += (Math.max(1.5 * dot, size * (1.4 + 0.35 * g)) - s) * wet;
         }
-        if (foundK > 0 && idx === S.found.y) { beacon = [sx, sy, size]; s *= 1 + foundK; a = Math.max(a, foundK); }
+        if (foundK > 0 && idx === S.found.y) { beacon = [sx, sy, size]; return; }
       }
       if (foundK > 0 && !(idx >= 0 && idx === S.found.y)) a *= 1 - 0.3 * foundK;
       a = Math.min(1, a + lift * 0.6 * Math.max(fade, 0.4));
@@ -291,17 +291,14 @@ async function terrain(canvas) {
     ctx.globalAlpha = 1;
 
     if (beacon) {
-      // a soft glow on the minimum, added as light
+      // the minimum: one solid dot, drawn last so nothing covers it
       const [bx, by, bs] = beacon;
-      const R = Math.max(22 * dot, bs * 11);
-      const g = ctx.createRadialGradient(bx, by, 0, bx, by, R);
-      g.addColorStop(0, `rgba(${ACCENT},${0.4 * foundK})`);
-      g.addColorStop(0.35, `rgba(${ACCENT},${0.14 * foundK})`);
-      g.addColorStop(1, `rgba(${ACCENT},0)`);
-      ctx.globalCompositeOperation = "lighter";
-      ctx.fillStyle = g;
-      ctx.fillRect(bx - R, by - R, R * 2, R * 2);
-      ctx.globalCompositeOperation = "source-over";
+      ctx.globalAlpha = foundK;
+      ctx.fillStyle = `rgb(${ACCENT})`;
+      ctx.beginPath();
+      ctx.arc(bx, by, Math.max(2.2 * dot, bs * 1.25) * (1 + foundK) * 0.565, 0, 6.2832);
+      ctx.fill();
+      ctx.globalAlpha = 1;
     }
   }
 
