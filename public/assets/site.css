@@ -1,8 +1,8 @@
 /* austinkurpuis.com
    The AK logo's ice palette (logos/README.txt): off-white on #0D1117, and the
    logo's keyword blue as the one signal colour. Blue appears only where
-   something answers you: the terrain under the pointer, a hovered row, a
-   link. Sora for words, JetBrains Mono (the logo's code face) for data.
+   something answers you or asks to be clicked: a hovered row, a link, the
+   call to action. Sora for words, JetBrains Mono (the logo's code face) for data.
    Hairlines, not boxes. */
 
 :root {
@@ -13,10 +13,10 @@
   --faint: #566273;
   --line: rgba(230, 237, 243, 0.12);
   --accent: #58b7ff;
-  --accent-rgb: 88, 183, 255;
   --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
 
   --pad: clamp(1.25rem, 4vw, 3.5rem);
+  --measure: 94rem;          /* content stops widening here and centres */
   --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
 
   color-scheme: dark;
@@ -28,6 +28,7 @@
 
 html {
   background: var(--bg);
+  overflow-x: clip;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -120,7 +121,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: calc(var(--pad) * 0.6) var(--pad);
+  padding: calc(var(--pad) * 0.6) max(var(--pad), calc((100% - var(--measure)) / 2));
 }
 
 .bar a { text-decoration: none; }
@@ -161,7 +162,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 .hero__inner {
   position: relative;
   width: 100%;
-  padding: clamp(6rem, 12vh, 8rem) var(--pad) clamp(3rem, 8vh, 5rem);
+  padding: clamp(6rem, 12vh, 8rem) max(var(--pad), calc((100% - var(--measure)) / 2)) clamp(3rem, 8vh, 5rem);
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   align-items: end;
@@ -230,7 +231,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 /* ---- Page header (inner pages) ---------------------------------------- */
 
 .page-head {
-  padding: clamp(8rem, 18vw, 13rem) var(--pad) 0;
+  padding: clamp(8rem, 18vw, 13rem) max(var(--pad), calc((100% - var(--measure)) / 2)) 0;
   display: grid;
   gap: clamp(2.25rem, 4.5vw, 4rem);
 }
@@ -246,7 +247,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 /* ---- Sections --------------------------------------------------------- */
 
 .section {
-  padding: clamp(4rem, 8vw, 7rem) var(--pad) 0;
+  padding: clamp(4rem, 8vw, 7rem) max(var(--pad), calc((100% - var(--measure)) / 2)) 0;
 }
 
 .section__head {
@@ -287,7 +288,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 .row::before {
   content: "";
   position: absolute;
-  inset: -1px calc(var(--pad) * -1);
+  inset: -1px calc(50% - 50vw);   /* full bleed at any content width */
   z-index: -1;
   background: var(--accent);
   transform: scaleX(0);
@@ -429,7 +430,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
   display: flex;
   justify-content: space-between;
   gap: 1rem;
-  padding: 1.5rem var(--pad) 2rem;
+  padding: 1.5rem max(var(--pad), calc((100% - var(--measure)) / 2)) 2rem;
   border-top: 1px solid var(--line);
   color: var(--faint);
   font-size: 0.8rem;

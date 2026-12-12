@@ -2,26 +2,23 @@
 // into view. No dependencies.
 
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
 
 // ---- Terrain ------------------------------------------------------------
 // A plane of dots seen in perspective, rolling slowly toward the viewer.
-// The pointer raises a ridge under it, lit in the accent colour.
+// The dots sit on a fixed world grid, and each row is as wide as the camera
+// can see at its depth, so the plane has no edges at any screen size.
 
 function terrain(canvas) {
   const ctx = canvas.getContext("2d");
-  const COLS = 96, ROWS = 64;
-  const SPAN = 9;            // world units across
+  const ROWS = 64;
+  const STEP = 0.1;         // world units between dots along a row
   const NEAR = 1.2, FAR = 14;
   const CAM_H = 1.25;        // camera height above the plane
-  const css = getComputedStyle(document.documentElement);
-  const FG = css.getPropertyValue("--fg-rgb").split(",").map(Number);
-  const ACCENT = css.getPropertyValue("--accent-rgb").split(",").map(Number);
+  const FG = getComputedStyle(document.documentElement)
+    .getPropertyValue("--fg-rgb").split(",").map(Number);
 
   let w = 0, h = 0, dpr = 1, f = 1, horizon = 0;
-  const target = { x: 0, z: 6 };
-  const lift = { x: 0, z: 6, s: 0 };
-  let active = false, t = 0, last = 0, frame = 0, visible = true;
+  let t = 0, last = 0, frame = 0, visible = true;
 
   function layout() {
     const r = canvas.getBoundingClientRect();
@@ -30,6 +27,7 @@ function terrain(canvas) {
     canvas.width = Math.round(w * dpr);
     canvas.height = Math.round(h * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.fillStyle = `rgb(${FG})`;
     f = Math.max(w, h * 1.4) * 0.62;
     horizon = w < 832 ? h - 150 : h * 0.62;   // phones: a strip of ground under the content
     draw();
@@ -37,14 +35,9 @@ function terrain(canvas) {
 
   function height(x, z) {
     const roll = z + t * 0.35;
-    let y = Math.sin(x * 0.9 + roll * 0.7) * 0.11 +
+    return Math.sin(x * 0.9 + roll * 0.7) * 0.11 +
       Math.sin(x * 0.35 - roll * 0.45 + 1.7) * 0.16 +
       Math.sin((x + roll) * 1.6) * 0.035;
-    if (lift.s > 0.001) {
-      const dx = x - lift.x, dz = (z - lift.z) * 0.8;
-      y += Math.exp(-(dx * dx + dz * dz) * 0.6) * 0.65 * lift.s;
-    }
-    return y;
   }
 
   function draw() {
@@ -53,39 +46,30 @@ function terrain(canvas) {
     for (let j = 0; j < ROWS; j++) {
       const z = FAR - (j / (ROWS - 1)) * (FAR - NEAR);
       const depth = (z - NEAR) / (FAR - NEAR);          // 0 near, 1 far
-      // dim at the horizon and again close to the camera, where the name sits
+      // dim at the horizon and again close to the camera
       const fade = Math.min(1, (1 - depth) * 3) * (0.35 + 0.65 * Math.min(1, depth * 2.2));
-      for (let i = 0; i < COLS; i++) {
-        const x = (i / (COLS - 1) - 0.5) * SPAN * (0.55 + depth * 1.6);
+      const size = Math.max(0.9, 3 / Math.sqrt(z));
+      // the half-width of the plane the camera sees at this depth, plus a margin
+      const reach = ((cx + 24) * z) / f;
+      const first = Math.ceil(-reach / STEP), lastCol = Math.floor(reach / STEP);
+      for (let i = first; i <= lastCol; i++) {
+        const x = i * STEP;
         const y = height(x, z);
-        const sx = cx + (x / z) * f;
         const sy = horizon + ((CAM_H - y) / z) * f;
-        if (sx < -4 || sx > w + 4 || sy > h + 4) continue;
-
-        let glow = 0;
-        if (lift.s > 0.001) {
-          const dx = x - lift.x, dz = z - lift.z;
-          glow = Math.exp(-(dx * dx + dz * dz) * 0.3) * lift.s;
-        }
-        const size = Math.max(0.9, 3 / Math.sqrt(z)) + glow * 1.6;
-        const a = Math.min(1, (0.42 + y * 1.1) * fade + glow);
+        if (sy > h + 4) continue;
+        const a = Math.min(1, (0.55 + y * 1.2) * fade);
         if (a <= 0.01) continue;
-        const k = Math.min(1, glow * 1.6);
-        const r = FG[0] + (ACCENT[0] - FG[0]) * k, g = FG[1] + (ACCENT[1] - FG[1]) * k,
-          b = FG[2] + (ACCENT[2] - FG[2]) * k;
-        ctx.fillStyle = `rgba(${r | 0},${g | 0},${b | 0},${a})`;
-        ctx.fillRect(sx - size / 2, sy - size / 2, size, size);
+        ctx.globalAlpha = a;
+        ctx.fillRect(cx + (x / z) * f - size / 2, sy - size / 2, size, size);
       }
     }
+    ctx.globalAlpha = 1;
   }
 
   function tick(now) {
     const dt = Math.min(0.05, (now - (last || now)) / 1000);
     last = now;
     t += dt;
-    lift.x += (target.x - lift.x) * 0.12;
-    lift.z += (target.z - lift.z) * 0.12;
-    lift.s += ((active ? 1 : 0) - lift.s) * 0.06;
     draw();
     frame = visible ? requestAnimationFrame(tick) : 0;
   }
@@ -97,21 +81,6 @@ function terrain(canvas) {
     visible = e.isIntersecting;
     if (visible && !frame) { last = 0; frame = requestAnimationFrame(tick); }
   }).observe(canvas);
-
-  if (!finePointer) return;
-  const hero = canvas.parentElement;
-  hero.addEventListener("pointermove", (e) => {
-    const r = canvas.getBoundingClientRect();
-    const sx = e.clientX - r.left, sy = e.clientY - r.top;
-    // back-project onto the plane
-    const below = sy - horizon;
-    if (below < 8) { active = false; return; }
-    const z = Math.min(FAR, (CAM_H * f) / below);
-    target.x = ((sx - w / 2) * z) / f;
-    target.z = z;
-    active = true;
-  });
-  hero.addEventListener("pointerleave", () => { active = false; });
 }
 
 // ---- Reveal -------------------------------------------------------------
