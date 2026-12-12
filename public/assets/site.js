@@ -290,7 +290,7 @@ async function terrain(canvas) {
       if (foundK > 0 && !(idx >= 0 && idx === S.found.y)) a *= 1 - 0.3 * foundK;   // the minimum stays as it was
       a = Math.min(1, a + lift * 0.6 * Math.max(fade, 0.4));
       s *= 1 + lift * 0.5;
-      if (isMin) { beacon = [sx, sy, s, col, a]; return; }   // drawn last, on top
+      if (isMin) { beacon = [sx, sy, s, a]; return; }   // drawn last, on top
       if (a <= 0.01) return;
       ctx.globalAlpha = a;
       ctx.fillStyle = col ? `rgb(${col})` : FG_CSS;
@@ -301,12 +301,12 @@ async function terrain(canvas) {
     ctx.globalAlpha = 1;
 
     if (beacon) {
-      // the minimum: its own dot, same size, with a thin light blue border
-      const [bx, by, bs, bcol, ba] = beacon;
+      // the minimum: a plain dot in the default colour, with a thin light blue border
+      const [bx, by, bs, ba] = beacon;
       const lw = Math.max(1, 0.9 * dot);
       const r = bs * 0.565;
       ctx.globalAlpha = Math.max(ba, 0.6);
-      ctx.fillStyle = bcol ? `rgb(${bcol})` : FG_CSS;
+      ctx.fillStyle = FG_CSS;
       ctx.beginPath();
       ctx.arc(bx, by, r, 0, 6.2832);
       ctx.fill();
