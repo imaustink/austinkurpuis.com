@@ -127,10 +127,13 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 
 .bar a { text-decoration: none; }
 
-.bar__name { display: block; line-height: 0; }
-.mark { width: 1.9rem; height: 1.9rem; color: var(--fg); }
-.mark__chip { fill: var(--accent); stroke: var(--accent); transition: transform 500ms var(--ease); transform-origin: 47px 50px; }
-.bar__name:hover .mark__chip { transform: rotate(90deg); }
+.bar__name {
+  font-family: "Sora", system-ui, sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.bar__name span:first-child { font-weight: 200; }
 
 .bar__nav { display: flex; gap: clamp(1rem, 3vw, 2.25rem); color: var(--fg); }
 .bar__nav a { opacity: 0.6; transition: opacity 160ms var(--ease); }
@@ -176,23 +179,16 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 }
 .hero__name span:first-child { font-weight: 200; letter-spacing: -0.055em; }
 
-/* home: the full logo, with the name spelled out under it */
-.hero__id { display: grid; gap: clamp(1rem, 2.5vw, 2rem); justify-items: start; }
+/* home: the full logo is the page's heading */
+.hero__id { line-height: 0; }
 .hero__logo {
   display: block;
   width: min(48rem, 58vw);
-  max-height: 58svh;
+  max-height: 62svh;
   height: auto;
   object-fit: contain;
   object-position: left bottom;
 }
-.hero__sub {
-  font-size: clamp(1.6rem, 3.4vw, 3.25rem);
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -0.045em;
-}
-.hero__sub span:first-child { font-weight: 200; }
 
 .hero__about { color: var(--dim); max-width: 34ch; align-self: flex-end; }
 .hero__about > p:first-child { color: var(--fg); }
@@ -202,10 +198,8 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 /* entrance: the name sets in once, then nothing moves on its own */
 @media (prefers-reduced-motion: no-preference) {
   .hero__name span,
-  .hero__logo,
-  .hero__sub { animation: rise 900ms var(--ease) both; }
-  .hero__name span:last-child,
-  .hero__sub { animation-delay: 120ms; }
+  .hero__logo { animation: rise 900ms var(--ease) both; }
+  .hero__name span:last-child { animation-delay: 90ms; }
   .hero__about { animation: fade 900ms 350ms var(--ease) both; }
 
   @keyframes rise { from { opacity: 0; transform: translateY(0.2em); } }
