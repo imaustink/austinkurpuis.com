@@ -28,9 +28,14 @@ async function terrain(canvas) {
   // pacing: every step takes at most a second
   const ITER = 0.2, BATCH = 1, DROP = 1, MISS = 0.6, DRAIN = 0.8, SETTLE = 3;
   const TAU_WET = 0.3, TAU_GLOW = 0.25;   // seconds for a dot's colour to settle
-  const css = getComputedStyle(document.documentElement);
-  const rgb = (name) => css.getPropertyValue(name).split(",").map(Number);
-  const FG = rgb("--fg-rgb"), ACCENT = rgb("--accent-rgb"), FG_CSS = `rgb(${FG})`;
+  // colours come from the stylesheet. Safari can run this before the
+  // stylesheet applies, when the variables read as empty (and every dot would
+  // be drawn black), so read them at layout time and fall back to the palette.
+  const rgb = (name, fallback) => {
+    const v = getComputedStyle(document.documentElement).getPropertyValue(name).split(",").map(Number);
+    return v.length === 3 && v.every(Number.isFinite) ? v : fallback;
+  };
+  let FG = [230, 237, 243], ACCENT = [88, 183, 255], FG_CSS = `rgb(${FG})`;
   const ease = (u) => (u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u));
 
   let grid;
@@ -56,6 +61,7 @@ async function terrain(canvas) {
   let last = 0, frame = 0, visible = true, replan = 0;
 
   function layout() {
+    FG = rgb("--fg-rgb", FG); ACCENT = rgb("--accent-rgb", ACCENT); FG_CSS = `rgb(${FG})`;
     const r = canvas.getBoundingClientRect();
     const dpr = Math.min(devicePixelRatio || 1, 2);
     const changed = Math.round(r.width) !== Math.round(w) || Math.round(r.height) !== Math.round(h);
