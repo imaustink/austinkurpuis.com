@@ -285,9 +285,9 @@ async function terrain(canvas) {
           a += ((0.55 + 0.15 * g) * Math.max(fade, 0.85) - a) * wet;
           s += (Math.max(1.5 * dot, size * (1.4 + 0.35 * g)) - s) * wet;
         }
-        if (foundK > 0 && idx === S.found.y) { beacon = [sx, sy, size]; return; }
+        if (foundK > 0 && idx === S.found.y) beacon = [sx, sy, size];
       }
-      if (foundK > 0 && !(idx >= 0 && idx === S.found.y)) a *= 1 - 0.3 * foundK;
+      if (foundK > 0 && !(idx >= 0 && idx === S.found.y)) a *= 1 - 0.3 * foundK;   // the minimum stays as it was
       a = Math.min(1, a + lift * 0.6 * Math.max(fade, 0.4));
       s *= 1 + lift * 0.5;
       if (a <= 0.01) return;
@@ -300,13 +300,15 @@ async function terrain(canvas) {
     ctx.globalAlpha = 1;
 
     if (beacon) {
-      // the minimum: one solid dot, drawn last so nothing covers it
+      // the minimum keeps its own dot; a light blue ring settles in around it
       const [bx, by, bs] = beacon;
-      ctx.globalAlpha = foundK;
-      ctx.fillStyle = `rgb(${ACCENT})`;
+      const R = Math.max(7 * dot, bs * 2.6) * (1 + 0.6 * (1 - foundK));
+      ctx.globalAlpha = 0.9 * foundK;
+      ctx.strokeStyle = "rgb(143,203,255)";
+      ctx.lineWidth = Math.max(1, 1.1 * dot);
       ctx.beginPath();
-      ctx.arc(bx, by, Math.max(2.2 * dot, bs * 1.25) * (1 + foundK) * 0.565, 0, 6.2832);
-      ctx.fill();
+      ctx.arc(bx, by, R, 0, 6.2832);
+      ctx.stroke();
       ctx.globalAlpha = 1;
     }
   }
