@@ -31,6 +31,8 @@ html {
   background: var(--bg);
   overflow-x: clip;
   -webkit-text-size-adjust: 100%;
+  /* no pinch zoom: iOS ignores user-scalable=no in the viewport tag, but honours this */
+  touch-action: pan-x pan-y;
 }
 
 @media (prefers-reduced-motion: no-preference) {
