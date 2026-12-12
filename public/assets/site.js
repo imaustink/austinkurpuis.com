@@ -30,7 +30,8 @@ async function terrain(canvas) {
   const ITER = 0.2, BATCH = 1, DROP = 1, MISS = 0.6, DRAIN = 0.8;
   // the camera circles the search field from the start, one lap every 100 s;
   // once the minimum is found, the circle's centre moves to it
-  const PAN_AT = 1.2, PAN = 3.5, RAMP = 4, ORBIT = (2 * Math.PI) / 100;
+  const PAN_AT = 1.2, RAMP = 4, ORBIT = (2 * Math.PI) / 100;
+  const panTime = (d) => Math.min(9, Math.max(4.5, 3 + d * 1.2));   // seconds; longer for longer moves
   const TAU_WET = 0.3, TAU_GLOW = 0.25;   // seconds for a dot's colour to settle
   // colours come from the stylesheet. Safari can run this before the
   // stylesheet applies, when the variables read as empty (and every dot would
@@ -41,6 +42,8 @@ async function terrain(canvas) {
   };
   let FG = [230, 237, 243], ACCENT = [88, 183, 255], FG_CSS = `rgb(${FG})`;
   const ease = (u) => (u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u));
+  // smootherstep: speed and acceleration both start and end at zero
+  const glide = (u) => (u <= 0 ? 0 : u >= 1 ? 1 : u * u * u * (u * (u * 6 - 15) + 10));
 
   let grid;
   try {
@@ -93,9 +96,10 @@ async function terrain(canvas) {
     const fin = events && events.length ? events[events.length - 1] : null;
     let cx = 0, cz = dist;
     if (fin && fin.kind === "found") {
-      const u = ease((T - fin.t - PAN_AT) / PAN);
-      cx += (cellI[fin.y] * STEP - cx) * u;
-      cz += (cellR[fin.y] * ROW_STEP - cz) * u;
+      const tx = cellI[fin.y] * STEP, tz = cellR[fin.y] * ROW_STEP;
+      const u = glide((T - fin.t - PAN_AT) / panTime(Math.hypot(tx - cx, tz - cz)));
+      cx += (tx - cx) * u;
+      cz += (tz - cz) * u;
     }
     const yaw = ORBIT * (T < RAMP ? (T * T) / (2 * RAMP) : T - RAMP / 2);   // eases in
     return { x: cx - dist * Math.sin(yaw), z: cz - dist * Math.cos(yaw), yaw };
@@ -314,7 +318,7 @@ async function terrain(canvas) {
   function begin() {
     plan();
     // reduced motion: show the finished search, centred, still
-    T = reduceMotion && N ? events[events.length - 1].t + PAN_AT + PAN : 0;
+    T = reduceMotion && N ? events[events.length - 1].t + PAN_AT + panTime(Infinity) : 0;
     snap = true;
     draw(0);
     if (!reduceMotion) run();
