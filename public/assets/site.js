@@ -170,6 +170,7 @@ async function terrain(canvas) {
     t += 1;
     events.push({ t, kind: "pick", y });
     ripples.push({ t, x: y, amp: 1 });
+    ripples.push({ t: t + 0.15, x: y, amp: 0.75, wide: true });
     drains.push({ t: t + 0.1, from: top + 0.05, to: vals[y] });
     t += DROP;
     let m = 1;
@@ -189,6 +190,7 @@ async function terrain(canvas) {
       events.push({ t, kind: "measure", y, x, M, a, lower });
       if (lower) {
         ripples.push({ t, x, amp: 1 });
+        ripples.push({ t: t + 0.15, x, amp: 0.75, wide: true });   // every hit sends a wave across the plane
         drains.push({ t: t + 0.1, from: vals[y], to: vals[x] });
         y = x; m = 1; t += DROP;
       } else {
